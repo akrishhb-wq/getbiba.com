@@ -673,7 +673,7 @@
   })();
 
   // pricing: cards rise with slight rotation
-  gsap.from('.plan', { y: 100, rotate: function (i) { return (i - 1.5) * 2; }, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.plans', start: 'top 85%', once: true } });
+  gsap.from('.plan', { y: 100, rotate: function (i) { return (i - 1) * 2; }, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.plans', start: 'top 85%', once: true } });
 
   // FAQ rows slide in from the left as they enter
   $$('.qa').forEach(function (q, i) {

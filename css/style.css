@@ -729,3 +729,8 @@ fieldset.wl__step{border:0;padding:0;margin:0;min-width:0}
 .hero__copy{max-width:980px}
 .hero__sub{max-width:46ch}
 .foot__word{align-items:center}
+
+/* three plans: Pro, Pro Max, Ultra */
+.plans{grid-template-columns:repeat(3,1fr)}
+.plan__price--talk{font-size:clamp(40px,3.6vw,52px)!important}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:460px}}
