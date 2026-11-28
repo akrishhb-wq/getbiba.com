@@ -29,7 +29,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   var qs = new URLSearchParams(location.search);
   if (qs.get('email')) $('#f-email').value = qs.get('email');
   form.plan.value = qs.get('plan') || '';
-  form.source.value = d.referrer ? new URL(d.referrer, location.href).pathname : 'direct';
+  form.source.value = window.bibaAttribution ? window.bibaAttribution() : (d.referrer ? new URL(d.referrer, location.href).pathname : 'direct');
 
   /* ---------- helpers ---------- */
   function fmt(v) { return Math.round(v).toLocaleString('en-AU'); }
@@ -64,7 +64,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   function setProgress(i) {
     prog.forEach(function (p, k) { p.classList.toggle('is-done', k < i); p.classList.toggle('is-on', k === i); });
     back.hidden = i === 0;
-    next.innerHTML = i === steps.length - 1 ? 'Join the waitlist <span class="btn__arrow">→</span>' : 'Continue <span class="btn__arrow">→</span>';
+    next.innerHTML = i === steps.length - 1 ? 'Get my free Health Check <span class="btn__arrow">→</span>' : 'Continue <span class="btn__arrow">→</span>';
     next.dataset.cursor = i === steps.length - 1 ? 'Join' : 'Next';
   }
   function go(i, dir) {
@@ -128,7 +128,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     if (cur < steps.length - 1) { go(cur + 1, 1); return; }
     var data = collect();
     next.classList.add('is-busy'); next.innerHTML = 'Joining…';
-    send(data).then(function () { done(data); }).catch(function () {
+    send(data).then(function () { if (window.bibaTrack) window.bibaTrack('lead', { plan: data.plan }); done(data); }).catch(function () {
       next.classList.remove('is-busy'); setProgress(cur);
       err.textContent = 'Something went wrong sending that. Please try again in a moment.';
     });
@@ -136,9 +136,9 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
 
   function done(data) {
     var first = (data.name || '').trim().split(/\s+/)[0];
-    $('.wl__done-title').textContent = first ? 'You’re on the list, ' + first + '.' : 'You’re on the list.';
+    $('.wl__done-title').textContent = first ? 'You’re in, ' + first + '.' : 'You’re in.';
     var t = $('.wl__done-text');
-    t.innerHTML = 'We’ll email <b></b> the moment your spot opens.';
+    t.innerHTML = 'We’ll email <b></b> to set up your free Health Check.';
     $('b', t).textContent = data.email;
     prog.forEach(function (p) { p.classList.add('is-done'); p.classList.remove('is-on'); });
     var box = $('.wl__done');
