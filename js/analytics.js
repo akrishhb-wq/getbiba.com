@@ -10,7 +10,7 @@
      sign-up     when someone joins the waitlist
                  (GA4 'generate_lead', Meta 'Lead')
    ========================================================= */
-var GA4_ID = '';
+var GA4_ID = 'G-B71S9452ZD';
 var META_PIXEL_ID = '';
 
 (function () {
