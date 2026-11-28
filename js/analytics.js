@@ -68,7 +68,7 @@ var META_PIXEL_ID = '';
     try {
       if (name === 'lead') {
         if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'AUD', value: 0, plan: params.plan || '' });
-        if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Free Health Check', plan: params.plan || '' });
+        if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Free 30-day pilot', plan: params.plan || '' });
       }
     } catch (e) {}
   };

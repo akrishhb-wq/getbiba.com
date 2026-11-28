@@ -64,7 +64,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   function setProgress(i) {
     prog.forEach(function (p, k) { p.classList.toggle('is-done', k < i); p.classList.toggle('is-on', k === i); });
     back.hidden = i === 0;
-    next.innerHTML = i === steps.length - 1 ? 'Get my free Health Check <span class="btn__arrow">→</span>' : 'Continue <span class="btn__arrow">→</span>';
+    next.innerHTML = i === steps.length - 1 ? 'Start my free pilot <span class="btn__arrow">→</span>' : 'Continue <span class="btn__arrow">→</span>';
     next.dataset.cursor = i === steps.length - 1 ? 'Join' : 'Next';
   }
   function go(i, dir) {
@@ -138,7 +138,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     var first = (data.name || '').trim().split(/\s+/)[0];
     $('.wl__done-title').textContent = first ? 'You’re in, ' + first + '.' : 'You’re in.';
     var t = $('.wl__done-text');
-    t.innerHTML = 'We’ll email <b></b> to set up your free Health Check.';
+    t.innerHTML = 'We’ll email <b></b> within 1 business day to start your pilot.';
     $('b', t).textContent = data.email;
     prog.forEach(function (p) { p.classList.add('is-done'); p.classList.remove('is-on'); });
     var box = $('.wl__done');
@@ -155,7 +155,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
 
   $('.wl__share').addEventListener('click', function () {
     var url = location.origin + location.pathname, b = this;
-    var payload = { title: 'Biba', text: 'Biba is a data team in a box for small businesses. Join the waitlist:', url: url };
+    var payload = { title: 'Biba', text: 'Biba is a data team in a box for small businesses. Try it free for 30 days:', url: url };
     if (navigator.share) { navigator.share(payload).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; });
   });
