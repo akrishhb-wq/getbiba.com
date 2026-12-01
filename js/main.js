@@ -137,8 +137,9 @@
     $$('[data-count]').forEach(function (el) { el.textContent = (+el.dataset.count).toLocaleString('en-AU'); });
     $$('.drv b').forEach(function (b) { b.style.transform = 'none'; });
     $$('.working-btn, .dz-mark, .dz-report').forEach(function (e) { e.style.opacity = 1; });
-    $$('.road__bar i, .surf__progress i').forEach(function (e) { e.style.transform = 'none'; });
+    $$('.road__bar i').forEach(function (e) { e.style.transform = 'none'; });
     $$('.road__dots i').forEach(function (e) { e.classList.add('on'); });
+    html.classList.add('no-world');
     // theme switching still helps legibility
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
@@ -284,9 +285,7 @@
 
   function heroScroll() {
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    tl.to('.hero__copy', { y: -140, opacity: 0, ease: 'none' }, 0)
-      .to('.hero__canvas', { opacity: 0, ease: 'none' }, 0)
-      .to('.hero__scroll', { opacity: 0, ease: 'none', duration: .2 }, 0);
+    tl.to('.hero__copy', { y: -140, opacity: 0, ease: 'none', duration: 1 }, 0);
   }
 
   function heroCanvas() {
@@ -360,16 +359,105 @@
      --------------------------------------------------------- */
   var mm = gsap.matchMedia();
 
-  // 01 · problem text scrub
-  var probWords = splitPlain($('[data-scrub-text]'), 'sw');
-  mm.add('(min-width: 901px)', function () {
-    gsap.to(probWords, {
-      opacity: 1, stagger: .5, ease: 'none',
-      scrollTrigger: { trigger: '.problem', start: 'top top', end: '+=140%', pin: true, scrub: .6 }
-    });
+  // 02 · the journey through the town (pinned; the 3D world follows the scroll)
+  var world = null, worldEl = $('.world');
+  if (window.BibaWorld && BibaWorld.supported()) {
+    try {
+      world = BibaWorld.create(worldEl, $('.world-labels'), { mobile: !isDesktop() });
+      html.classList.add('has-world');
+    } catch (e) { if (window.console) console.warn('3D off:', e); }
+  }
+  if (!world) html.classList.add('no-world');
+  var syncWorld = function () {};
+  var jCh = $$('.journey__ch'), jCur = 0, jRail = $('.journey__rail i'), jSection = $('.journey');
+  // the story runs at night: white words over the dark world
+  if (world) jSection.classList.add('is-space');
+  function jShow(n) {
+    if (n === jCur) return;
+    jCur = n;
+    jCh.forEach(function (c, i) { c.classList.toggle('is-on', i === n); });
+  }
+  var JIN = .08; // first slice of the pinned story: the camera flies in from the skyline to the street
+  var jST = ScrollTrigger.create({
+    trigger: '.journey', start: 'top top', pin: true, scrub: true,
+    end: function () { return '+=' + (isDesktop() ? 720 : 560) + '%'; },
+    onUpdate: function (st) {
+      var p = st.progress;
+      gsap.set(jRail, { scaleY: p });
+      // street → up into space → the chart among the stars → back down to the driver's phone
+      var q = Math.max(0, (p - JIN) / (1 - JIN));   // story progress after the fly-in
+      if (p > .985 && !jHeld) holdOnPhone(st);
+      jShow(q < .3 ? 0 : q < .47 ? 1 : q < .74 ? 2 : 3);
+    },
+    onLeave: function () { if (!jHeld) holdOnPhone(jST); else if (jHeldDone) lockJourney(); }
   });
-  mm.add('(max-width: 900px)', function () {
-    gsap.to(probWords, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.problem__text', start: 'top 80%', end: 'bottom 40%', scrub: .6 } });
+  // At the end, hold on the phone for a beat (1.27 s) before the page scrolls on.
+  var jHeld = false, jHeldDone = false;
+  function stopScroll(e) { e.preventDefault(); }
+  function holdOnPhone(st) {
+    jHeld = true;
+    var endY = st.end - 2;
+    if (lenis) { lenis.scrollTo(endY, { immediate: true, force: true }); lenis.stop(); }
+    else window.scrollTo(0, endY);
+    window.addEventListener('wheel', stopScroll, { passive: false });
+    window.addEventListener('touchmove', stopScroll, { passive: false });
+    setTimeout(function () {
+      window.removeEventListener('wheel', stopScroll);
+      window.removeEventListener('touchmove', stopScroll);
+      if (lenis) lenis.start();
+      jHeldDone = true;
+    }, 1270);
+  }
+  // Once someone has watched it all the way through, it stays finished:
+  // drop the pin (and its scroll length) so scrolling back up doesn't replay it.
+  var jLocked = false;
+  function lockJourney() {
+    if (jLocked) return;
+    jLocked = true;
+    requestAnimationFrame(function () {
+      var len = jST.end - jST.start, y = window.scrollY;
+      jST.kill(true);
+      jShow(3);
+      gsap.set(jRail, { scaleY: 1 });
+      html.classList.add('journey-done');
+      if (lenis) lenis.scrollTo(y - len, { immediate: true, force: true });
+      else window.scrollTo(0, y - len);
+      ScrollTrigger.refresh();
+      if (world) { world.setProgress(1); syncWorld(); }
+    });
+  }
+  // one number drives the whole world: 0 → 0.3 from the top of the page to the journey, then the journey
+  if (world) {
+    var worldOn = true;
+    syncWorld = function () {
+      var on;
+      if (jLocked) {
+        // finished: the driver and the phone stay put, shown only while the section is on screen
+        var r = jSection.getBoundingClientRect();
+        world.setProgress(1);
+        on = r.bottom > 0 && r.top < window.innerHeight;
+      } else {
+        var y = window.scrollY, js = jST.start, je = jST.end;
+        // the city holds still through the hero and the connectors; the camera only moves once the story pins
+        var p = Math.min(1, Math.max(0, (y - js) / Math.max(je - js, 1)));
+        var T = p < JIN ? .3 * p / JIN : .3 + .7 * (p - JIN) / (1 - JIN);
+        world.setProgress(T);
+        on = y < je + window.innerHeight;   // gone once the story has scrolled off the top
+      }
+      if (on !== worldOn) { worldOn = on; world.setVisible(on); worldEl.style.visibility = on ? 'visible' : 'hidden'; }
+    };
+    window.addEventListener('scroll', syncWorld, { passive: true });
+    if (lenis) lenis.on('scroll', syncWorld);
+    ScrollTrigger.addEventListener('refresh', syncWorld);
+    syncWorld();
+    if (finePointer) window.addEventListener('pointermove', function (e) { world.setPointer(e.clientX / window.innerWidth - .5, e.clientY / window.innerHeight - .5); });
+  }
+  var approveBtn = $('.journey__approve');
+  if (approveBtn) approveBtn.addEventListener('click', function () {
+    if (world) world.approve();
+    approveBtn.textContent = 'Approved';
+    approveBtn.disabled = true;
+    $('.journey__done').textContent = 'Done. Biba checks how it went next Monday.';
   });
 
   // 03 · the one button
@@ -438,74 +526,18 @@
     ScrollTrigger.create({ trigger: '.phone', start: 'top 70%', once: true, onEnter: function () { tl.play(); } });
   });
 
-  // 04 · horizontal surfaces
-  mm.add('(min-width: 901px)', function () {
-    var track = $('.surf__track');
-    var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
-    var tween = gsap.to(track, {
-      x: function () { return -dist(); }, ease: 'none',
-      scrollTrigger: {
-        trigger: '.surfaces', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true,
-        onUpdate: function (s) { gsap.set('.surf__progress i', { scaleX: s.progress }); }
-      }
-    });
-    $$('.card-s').forEach(function (card) {
-      var bits = $$('.viz i, .viz > span, .viz b', card);
-      gsap.from(card, { y: 80, rotate: 3, opacity: 0, ease: 'expo.out', duration: 1.2, scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 95%', toggleActions: 'play none none reverse' } });
-      if (bits.length) gsap.from(bits, { scaleX: 0, scaleY: .4, opacity: 0, transformOrigin: '0% 100%', stagger: .06, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 80%', toggleActions: 'play none none reverse' } });
-    });
+  // 04 · what you get: the cards rise into place as the grid comes into view
+  ScrollTrigger.batch('.card-s', {
+    start: 'top 88%', once: true,
+    onEnter: function (cards) {
+      gsap.fromTo(cards, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .08, ease: 'expo.out', overwrite: true });
+      cards.forEach(function (card) {
+        var bits = $$('.viz i, .viz > span, .viz b', card);
+        if (bits.length) gsap.fromTo(bits, { scaleX: 0, opacity: 0, transformOrigin: '0% 50%' }, { scaleX: 1, opacity: 1, stagger: .05, duration: .9, delay: .25, ease: 'expo.out' });
+      });
+    }
   });
-
-  // 07 · drop zone
-  function buildDropTL() {
-    var stage = $('.dz-stage'), files = $$('.dz-file');
-    var pos = files.map(function (f) {
-      var cs = getComputedStyle(f);
-      return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')), r: parseFloat(cs.getPropertyValue('--r')) };
-    });
-    files.forEach(function (f, i) {
-      gsap.set(f, { xPercent: -50, yPercent: -50, x: function () { return stage.offsetWidth * pos[i].x / 100 * 1.05; }, y: function () { return stage.offsetHeight * pos[i].y / 100 * 1.05; }, rotation: pos[i].r, scale: 1, opacity: 1 });
-    });
-    gsap.set('.dz-mark', { opacity: 0 });
-    gsap.set('.dz-mark rect', { scaleX: 0, transformOrigin: '0% 50%' });
-    gsap.set('.dz-report', { opacity: 0, y: 40, scale: .92 });
-    gsap.set('.dz-zone__label', { opacity: 1, scale: 1 });
-
-    var tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
-    tl.to(files, { y: function (i) { return stage.offsetHeight * pos[i].y / 100 * 1.05 - 16; }, duration: .5, stagger: .05, ease: 'sine.inOut' })
-      .addLabel('s1')
-      .to(files, { x: 0, y: 0, rotation: 0, scale: .35, opacity: 0, duration: 1.1, stagger: .14 }, 's1')
-      .to('.dz-zone__label', { scale: .8, opacity: 0, duration: .5 }, 's1+=.6')
-      .addLabel('s2', '-=.2')
-      .to('.dz-mark', { opacity: 1, duration: .2 }, 's2')
-      .to('.dz-mark rect', { scaleX: function () { return R(.3, .7); }, duration: .5, stagger: .06, ease: 'expo.out' }, 's2')
-      .addLabel('s3')
-      .to('.dz-mark rect', { scaleX: 1, duration: .7, stagger: .06, ease: 'expo.out' }, 's3')
-      .addLabel('s4', '+=.1')
-      .to('.dz-report', { opacity: 1, y: 0, scale: 1, duration: .8, ease: 'expo.out' }, 's4')
-      .fromTo('.dz-report__rows i', { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .7, stagger: .1, ease: 'expo.out' }, 's4+=.2')
-      .to({}, { duration: .5 });
-    return tl;
-  }
-  function dropUpdater(tl) {
-    var steps = $$('.dz-steps li'), zone = $('.dz-zone'), cur = -1;
-    var labels = ['s1', 's2', 's3', 's4'].map(function (l) { return tl.labels[l] / tl.duration(); });
-    return function (p) {
-      var idx = 0;
-      labels.forEach(function (lp, i) { if (p >= lp + .03) idx = i + 1; });
-      zone.classList.toggle('is-on', p > labels[0] + .05);
-      if (idx !== cur) { cur = idx; steps.forEach(function (s, i) { s.classList.toggle('is-active', i <= idx); }); }
-    };
-  }
-  mm.add('(min-width: 901px)', function () {
-    var tl = buildDropTL(), upd = dropUpdater(tl);
-    ScrollTrigger.create({ trigger: '.drop', start: 'top top', end: '+=280%', pin: true, scrub: .8, animation: tl, invalidateOnRefresh: true, onUpdate: function (s) { upd(s.progress); } });
-  });
-  mm.add('(max-width: 900px)', function () {
-    var tl = buildDropTL(), upd = dropUpdater(tl); tl.pause();
-    tl.eventCallback('onUpdate', function () { upd(tl.progress()); });
-    ScrollTrigger.create({ trigger: '.dz-stage', start: 'top 70%', once: true, onEnter: function () { tl.timeScale(.8).play(); } });
-  });
+  gsap.set('.card-s', { opacity: 0 });
 
   /* ---------------------------------------------------------
      NON-PINNED SCROLL ANIMATIONS (created after pins)
@@ -635,7 +667,6 @@
       card.addEventListener('mouseleave', function () { rx(0); ry(0); });
     });
   }
-  gsap.from('.team__video', { scale: .4, rotate: -30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.team__video', start: 'top 90%', once: true } });
 
   // BibaBench grid: tests "pass" in sequence, then keep running
   (function bench() {
@@ -680,19 +711,27 @@
     gsap.from($('.qa__q', q), { x: -30, duration: 1, ease: 'expo.out', delay: i * .04, scrollTrigger: { trigger: q, start: 'top 90%', once: true } });
   });
 
-  // join: logo reveal video plays when in view
-  (function join() {
-    var v = $('.join__video');
-    ScrollTrigger.create({
-      trigger: v, start: 'top 85%', end: 'bottom top',
-      onEnter: function () { try { v.currentTime = 0; v.play(); } catch (e) {} },
-      onEnterBack: function () { try { v.currentTime = 0; v.play(); } catch (e) {} }
-    });
+  // footer: a slow field of points with a soft glow (no logo)
+  (function footStars() {
+    var c = $('.foot__stars'); if (!c || !c.getContext) return;
+    var x = c.getContext('2d'), pts = [], on = false, w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = []; for (var i = 0; i < Math.round(w * h / 5200); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .3, s: Math.random() * .25 + .05, p: Math.random() * 6.28 });
+    }
+    function draw(t) {
+      if (!on) return;
+      x.clearRect(0, 0, w, h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i]; p.y -= p.s; if (p.y < -4) p.y = h + 4;
+        x.globalAlpha = .25 + .5 * (.5 + .5 * Math.sin(t / 900 + p.p));
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+      }
+    }
+    size(); window.addEventListener('resize', size);
+    gsap.ticker.add(function () { draw(performance.now()); });
+    ScrollTrigger.create({ trigger: '.foot', start: 'top bottom', end: 'bottom top', onToggle: function (st) { on = st.isActive; } });
   })();
-
-  // footer: big mark builds row by row, wordmark rises
-  gsap.from('.foot__mark rect', { scaleX: 0, transformOrigin: '0% 50%', stagger: .08, ease: 'expo.out', duration: 1.2, scrollTrigger: { trigger: '.foot__word', start: 'top 92%', once: true } });
-  gsap.from('.foot__wm', { yPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 92%', once: true } });
 
   // page progress bar
   gsap.to('.progress__bar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
@@ -737,7 +776,6 @@
   /* ---------------------------------------------------------
      BOOT
      --------------------------------------------------------- */
-  heroCanvas();
   heroScroll();
   var started = false;
   function start() {
