@@ -64,7 +64,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   function setProgress(i) {
     prog.forEach(function (p, k) { p.classList.toggle('is-done', k < i); p.classList.toggle('is-on', k === i); });
     back.hidden = i === 0;
-    next.innerHTML = i === steps.length - 1 ? 'Start my free pilot <span class="btn__arrow">→</span>' : 'Continue <span class="btn__arrow">→</span>';
+    next.innerHTML = i === steps.length - 1 ? 'Start my free pilot' : 'Continue';
     next.dataset.cursor = i === steps.length - 1 ? 'Join' : 'Next';
   }
   function go(i, dir) {
@@ -136,7 +136,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
 
   function done(data) {
     var first = (data.name || '').trim().split(/\s+/)[0];
-    $('.wl__done-title').textContent = first ? 'You’re in, ' + first + '.' : 'You’re in.';
+    $('.wl__done-title').textContent = first ? 'You’re in, ' + first + '.' : 'You’re on the pilot list.';
     var t = $('.wl__done-text');
     t.innerHTML = 'We’ll email <b></b> within 1 business day to start your pilot.';
     $('b', t).textContent = data.email;
@@ -168,8 +168,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   }
   var words = splitWords($('[data-split]'));
   var tl = G.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('.wl__rows i', { scaleX: 0, duration: 1.6, stagger: .06 }, 0)
-    .from(words, { yPercent: 110, rotate: 3, duration: 1.2, stagger: .05 }, .1)
+  tl.from(words, { yPercent: 110, rotate: 3, duration: 1.2, stagger: .05 }, .1)
     .from('[data-in]', { y: 30, opacity: 0, duration: 1.1, stagger: .08 }, .35)
     .from('.wl__bar i', { scaleX: 0, duration: 1.6, stagger: .15 }, .7)
     .from('.wl__card', { y: 50, opacity: 0, duration: 1.2 }, .25)
@@ -177,10 +176,6 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   $$('[data-count]').forEach(function (el, i) {
     var o = { v: 0 };
     tl.to(o, { v: +el.dataset.count, duration: 2, ease: 'power3.out', onUpdate: function () { el.textContent = fmt(o.v); } }, .8 + i * .15);
-  });
-  // rows breathe like live data
-  $$('.wl__rows i').forEach(function (r) {
-    G.to(r, { scaleX: function () { return G.utils.random(.75, 1.1); }, duration: function () { return G.utils.random(2, 3.4); }, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true, delay: 1.8 });
   });
 
   /* ---------- magnetic buttons (native cursor) ---------- */
