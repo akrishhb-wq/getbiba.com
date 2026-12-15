@@ -30,7 +30,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   try { var pre = sessionStorage.getItem('biba_email'); if (pre) { $('#f-email').value = pre; sessionStorage.removeItem('biba_email'); } } catch (_) {}
   if (qs.get('email')) { $('#f-email').value = qs.get('email').slice(0, 254); try { history.replaceState(null, '', location.pathname + (qs.get('plan') ? '?plan=' + encodeURIComponent(qs.get('plan')) : '')); } catch (_) {} }
   var plan = qs.get('plan') || '';
-  form.plan.value = /^(pro|promax|ultra)$/i.test(plan) ? plan.toLowerCase() : '';
+  form.plan.value = /^(single|multi|ultra)$/i.test(plan) ? plan.toLowerCase() : '';
   form.source.value = window.bibaAttribution ? window.bibaAttribution() : (d.referrer ? new URL(d.referrer, location.href).pathname : 'direct');
 
   /* ---------- helpers ---------- */
