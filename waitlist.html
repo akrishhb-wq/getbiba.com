@@ -2,16 +2,21 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start your free 30-day pilot | Biba</title>
 <meta name="description" content="Try Biba free for 30 days. We connect your accounting software and send your first insights within 2 business days. No card needed.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Try your own data team free for 30 days | Biba">
 <meta property="og:description" content="First insights in 2 business days. No card needed.">
 <meta property="og:url" content="https://getbiba.com/waitlist.html">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://getbiba.com/waitlist.html">
 <meta property="og:image" content="https://getbiba.com/assets/img/og.png">
+<meta property="og:site_name" content="Biba">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
@@ -23,6 +28,7 @@
 <script src="js/analytics.js"></script>
 </head>
 <body class="wl-page">
+<a class="skip" href="#main">Skip to content</a>
 
 
 <header class="nav">
@@ -31,49 +37,17 @@
     <span class="nav__word">biba</span>
   </a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="index.html#button">How it works</a>
-    <a href="index.html#cost">Savings</a>
+    <a href="index.html#surfaces">Product</a>
     <a href="index.html#pricing">Pricing</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
 </header>
 
-<main class="wl">
-  <!-- ============ LEFT: the pitch, in numbers ============ -->
-  <aside class="wl__side">
-    <div class="wl__sticky">
-      <div class="wl__copy">
-        <h1 class="wl__title" data-split>Try Biba free for 30 days.</h1>
-        <p class="wl__lead" data-in>We connect your accounting software and send your first insights within 2 business days. Love it? Stay on Pro or Pro Max. If not, walk away.</p>
-      </div>
-
-      <div class="wl__compare" data-in>
-        <div class="wl__cmp">
-          <div class="wl__cmp-top"><span>A minimal data team</span><b>$<span data-count="260000">0</span>+</b></div>
-          <div class="wl__bar"><i style="--w:100%"></i></div>
-        </div>
-        <div class="wl__cmp">
-          <div class="wl__cmp-top"><span>One data scientist</span><b>$<span data-count="80000">0</span></b></div>
-          <div class="wl__bar"><i style="--w:30.77%"></i></div>
-        </div>
-        <div class="wl__cmp wl__cmp--hi">
-          <div class="wl__cmp-top"><span>Biba, from</span><b>$<span data-count="600">0</span></b></div>
-          <div class="wl__bar"><i style="--w:.23%"></i></div>
-        </div>
-        <p class="wl__save">Per year. That's $50 a month for answers a data team would charge you six figures for.</p>
-      </div>
-
-      <ul class="wl__perks">
-        <li data-in><span><b>First insights</b> in 2 business days</span></li>
-        <li data-in><span><b>No credit card</b> needed to start</span></li>
-        <li data-in><span><b>Walk away anytime</b> in the 30 days</span></li>
-      </ul>
-    </div>
-  </aside>
-
+<main class="wl" id="main">
   <!-- ============ RIGHT: the form ============ -->
   <section class="wl__main">
     <div class="wl__card">
+      <h1 class="wl__h1">Try Biba free for 30 days.</h1>
       <div class="wl__progress" aria-hidden="true">
         <span class="is-on"><i></i>You</span>
         <span><i></i>Your business</span>
@@ -90,18 +64,18 @@
           <!-- step 1 -->
           <fieldset class="wl__step is-on" data-step="0">
             <h2 class="wl__h">Let's start with you.</h2>
-            <p class="wl__sub">Takes about a minute. No credit card, no spam.</p>
+            <p class="wl__sub">Takes about a minute. No card needed.</p>
             <div class="field">
               <label for="f-name">Your name</label>
-              <input id="f-name" name="name" autocomplete="name" placeholder="Maya Chen" required>
+              <input id="f-name" name="name" autocomplete="name" placeholder="Maya Chen" required maxlength="100">
             </div>
             <div class="field">
               <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com.au" required>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com.au" required maxlength="254">
             </div>
             <div class="field">
               <label for="f-phone">Mobile <small>(optional, for an early-access text)</small></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0400 000 000">
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0400 000 000" maxlength="20">
             </div>
           </fieldset>
 
@@ -112,7 +86,7 @@
             <div class="field__row">
               <div class="field">
                 <label for="f-biz">Business name</label>
-                <input id="f-biz" name="business" autocomplete="organization" placeholder="Mason &amp; Co" required>
+                <input id="f-biz" name="business" autocomplete="organization" placeholder="Mason &amp; Co" required maxlength="120">
               </div>
               <div class="field">
                 <label for="f-post">Postcode</label>
@@ -120,8 +94,8 @@
               </div>
             </div>
             <div class="field">
-              <span class="field__l">What kind of business?</span>
-              <div class="chips" data-required="industry">
+              <span class="field__l" id="lbl-industry">What kind of business?</span>
+              <div class="chips" data-required="industry" role="radiogroup" aria-labelledby="lbl-industry">
                 <label><input type="radio" name="industry" value="Retail or e-commerce"><span>Retail or e-commerce</span></label>
                 <label><input type="radio" name="industry" value="Professional services"><span>Professional services</span></label>
                 <label><input type="radio" name="industry" value="Trades"><span>Trades</span></label>
@@ -137,8 +111,8 @@
               </div>
             </div>
             <div class="field">
-              <span class="field__l">How many locations?</span>
-              <div class="chips" data-required="sites">
+              <span class="field__l" id="lbl-sites">How many locations?</span>
+              <div class="chips" data-required="sites" role="radiogroup" aria-labelledby="lbl-sites">
                 <label><input type="radio" name="sites" value="1"><span>1</span></label>
                 <label><input type="radio" name="sites" value="2-5"><span>2–5</span></label>
                 <label><input type="radio" name="sites" value="6-20"><span>6–20</span></label>
@@ -171,26 +145,26 @@
             </div>
             <div class="field">
               <label for="f-wish">What's the one number you wish you knew every morning? <small>(optional)</small></label>
-              <textarea id="f-wish" name="wish" placeholder="e.g. Whether last week was actually profitable"></textarea>
+              <textarea id="f-wish" name="wish" placeholder="e.g. Whether last week was actually profitable" maxlength="500"></textarea>
             </div>
           </fieldset>
         </div>
 
         <div class="wl__nav">
           <button type="button" class="wl__back" hidden>Back</button>
-          <button type="submit" class="btn btn--primary magnetic wl__next" data-cursor="Next">Continue</button>
+          <button type="submit" class="btn btn--primary wl__next">Continue</button>
         </div>
         <p class="field__err wl__err" role="alert"></p>
         <p class="wl__fine">By signing up you agree we can email you about your pilot and Biba. Unsubscribe anytime. See our <a href="privacy.html">privacy policy</a>.</p>
       </form>
 
       <!-- success -->
-      <div class="wl__done" role="status">
+      <div class="wl__done" role="status" tabindex="-1">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="28" height="8" rx="4"/><rect x="12" y="16" width="13" height="8" rx="4"/><rect x="36" y="16" width="13" height="8" rx="4"/><rect x="12" y="28" width="32" height="8" rx="4"/><rect x="12" y="40" width="13" height="8" rx="4"/><rect x="39" y="40" width="13" height="8" rx="4"/><rect x="12" y="52" width="35" height="8" rx="4"/></svg>
         <h2 class="wl__done-title">You're on the pilot list.</h2>
         <p class="wl__done-text">We'll email you within 1 business day to start your pilot.</p>
         <div class="wl__done-actions">
-          <button type="button" class="btn btn--primary magnetic wl__share">Share with a friend</button>
+          <button type="button" class="btn btn--primary wl__share">Share with a friend</button>
           <a href="index.html" class="btn btn--ghost">Back to the site</a>
         </div>
       </div>

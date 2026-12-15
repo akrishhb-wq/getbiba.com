@@ -2,6 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biba: your data team, in a box</title>
 <meta name="description" content="Biba connects to the software your business already runs and tells you what changed, why, and what to do next. Automated data science for every business, in any industry.">
@@ -33,8 +34,8 @@
 <script src="js/analytics.js"></script>
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__biba){document.documentElement.classList.remove('js');document.body&&document.body.classList.remove('is-loading')}},6000)</script>
 </head>
-<body class="is-ink">
-
+<body>
+<a class="skip" href="#top">Skip to content</a>
 
 <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
 
@@ -45,349 +46,206 @@
     <span class="nav__word">biba</span>
   </a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#button">How it works</a>
-    <a href="#trades">Industries</a>
-    <a href="#cost">Savings</a>
+    <a href="#surfaces">Product</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a href="waitlist.html" class="btn btn--nav magnetic">Start free pilot</a>
-  <button class="nav__burger" aria-label="Menu"><span></span><span></span></button>
+  <a href="waitlist.html" class="btn btn--nav">Start free pilot</a>
+  <button class="nav__burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<div class="menu" aria-hidden="true">
-  <a href="#button">How it works</a><a href="#trades">Industries</a><a href="#cost">Savings</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="waitlist.html">Start free pilot</a>
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <a href="#surfaces">Product</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="waitlist.html">Start free pilot</a>
 </div>
 
 <main id="top">
 
 <!-- ============ HERO ============ -->
-<section class="hero" data-theme="ink">
+<section class="hero" data-theme="paper">
   <div class="hero__grid wrap">
     <div class="hero__copy">
-      <h1 class="hero__title" data-split="hero">Your data team,<br>in a box.</h1>
-      <p class="hero__sub" data-hero-in>Biba plugs into the software your business already runs and tells you <strong>what changed, why, and what to do next.</strong> It works in any industry, with no analysts to hire.</p>
-      <div class="hero__ctas" data-hero-in>
-        <a href="waitlist.html" class="btn btn--primary magnetic">Start free 30-day pilot</a>
-        <a href="#button" class="btn btn--ghost magnetic">See how it works</a>
-      </div>
+      <h1 class="hero__title" data-split="hero">Know why your numbers moved.</h1>
+      <p class="hero__sub" data-hero-in>Biba reads your business software and tells you <strong>what changed, why, and what to do next.</strong></p>
+      <form class="join__form hero__form" data-hero-in novalidate action="waitlist.html">
+        <label class="sr" for="hero-email">Email</label>
+        <input id="hero-email" name="email" type="email" placeholder="you@yourbusiness.com.au" autocomplete="email" required>
+        <button type="submit" class="btn btn--primary">Start free pilot</button>
+        <p class="join__ok" role="status"></p>
+      </form>
+      <p class="hero__note" data-hero-in>By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+    <div class="lock" data-hero-in role="img" aria-label="Biba notifications on a phone lock screen: cash gets tight in the week of Mon 28 Dec; sales last week $18,412, up 4%; rosters could save $860 a week">
+      <p class="lock__time" aria-hidden="true">7:02</p>
+      <p class="lock__date" aria-hidden="true">Tuesday 15 December</p>
+      <ul class="lock__list" aria-hidden="true"><li class="note"><span class="note__ic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="28" height="8" rx="4"/><rect x="12" y="16" width="13" height="8" rx="4"/><rect x="36" y="16" width="13" height="8" rx="4"/><rect x="12" y="28" width="32" height="8" rx="4"/><rect x="12" y="40" width="13" height="8" rx="4"/><rect x="39" y="40" width="13" height="8" rx="4"/><rect x="12" y="52" width="35" height="8" rx="4"/></svg></span><div><div class="note__top"><b>Biba</b><span>now</span></div><p>Cash gets tight in the week of Mon 28 Dec. <span>Plan for the low week now.</span></p></div></li><li class="note"><span class="note__ic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="28" height="8" rx="4"/><rect x="12" y="16" width="13" height="8" rx="4"/><rect x="36" y="16" width="13" height="8" rx="4"/><rect x="12" y="28" width="32" height="8" rx="4"/><rect x="12" y="40" width="13" height="8" rx="4"/><rect x="39" y="40" width="13" height="8" rx="4"/><rect x="12" y="52" width="35" height="8" rx="4"/></svg></span><div><div class="note__top"><b>Biba</b><span>7:00 am</span></div><p>Sales last week: $18,412, up 4%.</p></div></li><li class="note"><span class="note__ic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="28" height="8" rx="4"/><rect x="12" y="16" width="13" height="8" rx="4"/><rect x="36" y="16" width="13" height="8" rx="4"/><rect x="12" y="28" width="32" height="8" rx="4"/><rect x="12" y="40" width="13" height="8" rx="4"/><rect x="39" y="40" width="13" height="8" rx="4"/><rect x="12" y="52" width="35" height="8" rx="4"/></svg></span><div><div class="note__top"><b>Biba</b><span>Mon</span></div><p>Rosters could save $860 a week. <span>Trim Wednesday by 8 hours.</span></p></div></li></ul>
     </div>
   </div>
 </section>
 
-<!-- ============ CONNECTORS MARQUEE (two rows, opposite directions) ============ -->
-<section class="logos" data-theme="ink">
-  <p class="logos__label">Works with the tools you already use</p>
-  <div class="marquee" data-dir="-1">
-    <div class="marquee__track">
-      <span>Xero</span><span>MYOB</span><span>QuickBooks</span><span>Shopify</span><span>Stripe</span><span>Square</span><span>HubSpot</span><span>Salesforce</span><span>Google Analytics</span><span>Google Ads</span><span>Meta Ads</span><span>Deputy</span><span>Employment Hero</span><span>simPRO</span><span>ServiceM8</span><span>Lightspeed</span><span>Cin7</span><span>Klaviyo</span><span>Mailchimp</span><span>Excel</span><span>Google Sheets</span>
-    </div>
-  </div>
-  <div class="marquee" data-dir="1">
-    <div class="marquee__track">
-      <span>Xero</span><span>MYOB</span><span>QuickBooks</span><span>Shopify</span><span>Stripe</span><span>Square</span><span>HubSpot</span><span>Salesforce</span><span>Google Analytics</span><span>Google Ads</span><span>Meta Ads</span><span>Deputy</span><span>Employment Hero</span><span>simPRO</span><span>ServiceM8</span><span>Lightspeed</span><span>Cin7</span><span>Klaviyo</span><span>Mailchimp</span><span>Excel</span><span>Google Sheets</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STORY: how Biba reads your business ============ -->
-<section class="story" id="journey" data-theme="paper">
+<!-- ============ WORKS WITH (only integrations Biba supports) ============ -->
+<section class="logos logos--dark" data-theme="paper">
   <div class="wrap">
-    <h2 class="h2 story__title" data-split>How Biba reads your business.</h2>
-    <ol class="story__list">
-      <li class="story__item"><i class="story__line" aria-hidden="true"></i>
-        <h3 class="story__h" data-split>Your numbers are all over town.</h3>
-        <div class="story__body" data-reveal><p>Sales in Square, bills in Xero, rosters in Deputy, money in the bank. Every business has the same problem.</p></div>
-      </li>
-      <li class="story__item"><i class="story__line" aria-hidden="true"></i>
-        <h3 class="story__h" data-split>Biba connects every one of them.</h3>
-        <div class="story__body" data-reveal><p>Overnight it reads each system, checks every figure and lines the records up by morning.</p></div>
-      </li>
-      <li class="story__item"><i class="story__line" aria-hidden="true"></i>
-        <h3 class="story__h" data-split>It finds what changed.</h3>
-        <div class="story__body" data-reveal><p>Tuesday sales fell 18%. Biba shows why: three key customers stopped ordering.</p></div>
-      </li>
-      <li class="story__item"><i class="story__line" aria-hidden="true"></i>
-        <h3 class="story__h" data-split>And tells you what to do.</h3>
-        <div class="story__body" data-reveal><p>One short brief each morning, with the next step ready for you to approve.</p></div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ COST COMPARISON ============ -->
-<section class="cost" id="cost" data-theme="paper">
-  <div class="wrap">
-    <h2 class="h2 cost__title" data-split>A data team's output for under 1% of the cost.</h2>
-    <div class="cost__chart">
-      <div class="cbar"><div class="cbar__l"><b>Data team</b><span>Scientist, engineer, analyst</span></div><div class="cbar__track"><i data-w="100"></i></div><div class="cbar__v">$<span data-count="260000">0</span>+</div></div>
-      <div class="cbar"><div class="cbar__l"><b>One data scientist</b><span>Salary only</span></div><div class="cbar__track"><i data-w="30.77"></i></div><div class="cbar__v">$<span data-count="80000">0</span></div></div>
-      <div class="cbar"><div class="cbar__l"><b>Biba Pro Max</b></div><div class="cbar__track"><i data-w="0.92"></i></div><div class="cbar__v">$<span data-count="2400">0</span></div></div>
-      <div class="cbar cbar--hi"><div class="cbar__l"><b>Biba Pro</b></div><div class="cbar__track"><i data-w="0.23"></i></div><div class="cbar__v">$<span data-count="600">0</span></div></div>
-      <p class="cost__axis">Per year, USD</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE ONE BUTTON ============ -->
-<section class="button-sec" id="button" data-theme="paper">
-  <div class="bs__pin">
-    <div class="wrap bs__grid">
-      <div class="bs__copy">
-        <h2 class="h2" data-split>One button explains your whole business.</h2>
-        <ol class="bs__steps">
-          <li class="bs__step is-active" data-step="0"><span>Press</span><p>Biba runs a full analysis.</p></li>
-          <li class="bs__step" data-step="1"><span>Headline</span><p>How you're tracking, in one line.</p></li>
-          <li class="bs__step" data-step="2"><span>Insights</span><p>What changed, ranked by dollars.</p></li>
-          <li class="bs__step" data-step="3"><span>Forecast</span><p>The next four weeks, as a range.</p></li>
-          <li class="bs__step" data-step="4"><span>Watch list</span><p>Risks to act on today.</p></li>
-        </ol>
-      </div>
-      <div class="bs__stage">
-        <div class="phone">
-          <div class="phone__notch"></div>
-          <div class="phone__screen">
-            <div class="ph-top"><span>6:02</span><span class="ph-sig"><i></i><i></i><i></i></span></div>
-            <div class="ph-hello">
-              <p class="ph-small">Tuesday, Mason &amp; Co</p>
-              <p class="ph-greet">Good morning, Sam</p>
-            </div>
-            <div class="ph-button-wrap">
-              <button class="ph-button" tabindex="-1"><span>Get my insights</span></button>
-              <div class="ph-ripple"></div>
-              <div class="ph-loading"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="ph-result">
-              <div class="ph-headline ph-block" data-b="1">
-                <p class="ph-k">Headline</p>
-                <p class="ph-h">Revenue up <b>8%</b> this month, <b>$12,400</b> ahead of target.</p>
-              </div>
-              <div class="ph-insights" data-b="2">
-                <div class="ph-ins ph-ins--hi"><div><p class="ph-ins__t">3 top customers haven't ordered in 30 days</p><p class="ph-ins__a">Send a check-in. <u>Approve</u></p></div><span>$9.2k</span></div>
-                <div class="ph-ins"><div><p class="ph-ins__t">Overtime up 22% on last month</p><p class="ph-ins__a">Review next week's roster</p></div><span>$3.1k</span></div>
-                <div class="ph-ins"><div><p class="ph-ins__t">Margin on your top product slipped 4 pts</p><p class="ph-ins__a">Supplier price rose 6%</p></div><span>$1.8k</span></div>
-              </div>
-              <div class="ph-forecast" data-b="3">
-                <p class="ph-k">Revenue, next 4 weeks</p>
-                <div class="ph-bars"><i style="--h:62%;--r:12%"></i><i style="--h:70%;--r:14%"></i><i style="--h:66%;--r:18%"></i><i style="--h:80%;--r:22%"></i></div>
-              </div>
-              <div class="ph-watch" data-b="4">
-                <p class="ph-k">Watch list</p>
-                <p class="ph-w"><i></i>4 invoices overdue, $14,860</p>
-                <p class="ph-w"><i></i>Cash dips below buffer on the 28th</p>
-                <div class="ph-files"><span>PDF</span><span>XLSX</span><span>PPTX</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p class="logos__label">Works with the tools you already use</p>
+    <div class="ticker"><ul class="ticker__track"><li><img class="ticker__logo" src="assets/logos/xero.svg" alt="" width="26" height="26">Xero</li><li><img class="ticker__logo" src="assets/logos/myob.svg" alt="" width="26" height="26">MYOB</li><li><img class="ticker__logo" src="assets/logos/quickbooks.svg" alt="" width="26" height="26">QuickBooks</li><li><img class="ticker__logo" src="assets/logos/shopify.svg" alt="" width="26" height="26">Shopify</li><li><img class="ticker__logo" src="assets/logos/square.svg" alt="" width="26" height="26">Square</li><li><img class="ticker__logo" src="assets/logos/stripe.svg" alt="" width="26" height="26">Stripe</li><li><img class="ticker__logo" src="assets/logos/lightspeed.svg" alt="" width="26" height="26">Lightspeed</li><li><img class="ticker__logo" src="assets/logos/toast.png" alt="" width="26" height="26">Toast</li><li><img class="ticker__logo" src="assets/logos/deputy.png" alt="" width="26" height="26">Deputy</li><li><img class="ticker__logo" src="assets/logos/tanda.png" alt="" width="26" height="26">Tanda</li><li><img class="ticker__logo" src="assets/logos/employmenthero.png" alt="" width="26" height="26">Employment Hero</li></ul></div>
   </div>
 </section>
 
 <!-- ============ WHAT YOU GET (grid) ============ -->
-<section class="surfaces" id="surfaces" data-theme="ink">
-  <div class="wrap">
-    <div class="surf__head">
-      <h2 class="h2" data-split>Everything a data team does, as software.</h2>
+<section class="surfaces" id="surfaces" data-theme="paper">
+  <div class="wrap app">
+    <div class="app__copy">
+      <h2 class="h2">What you get.</h2>
+      <div class="app__list" role="tablist" aria-label="Biba app screens"><button type="button" role="tab" id="at-home" aria-controls="app-phone" aria-selected="true" data-go="home"><b>Today</b><span>One thing to do first, every morning.</span></button><button type="button" role="tab" id="at-alerts" aria-controls="app-phone" aria-selected="false" tabindex="-1" data-go="alerts"><b>Alerts</b><span>Everything Biba found, most urgent first.</span></button><button type="button" role="tab" id="at-advice" aria-controls="app-phone" aria-selected="false" tabindex="-1" data-go="advice"><b>Advice</b><span>What happened and what to do.</span></button><button type="button" role="tab" id="at-forecast" aria-controls="app-phone" aria-selected="false" tabindex="-1" data-go="forecast"><b>Forecast</b><span>Sales and cash for the weeks ahead.</span></button><button type="button" role="tab" id="at-ask" aria-controls="app-phone" aria-selected="false" tabindex="-1" data-go="ask"><b>Ask Biba</b><span>Ask your numbers anything.</span></button><button type="button" role="tab" id="at-connect" aria-controls="app-phone" aria-selected="false" tabindex="-1" data-go="connect"><b>Connect</b><span>Square, Xero, Deputy and more.</span></button></div>
     </div>
-    <div class="surf__grid">
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s card-s--wide">
-        <div class="card-s__top"><span class="card-s__freq">Daily</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Pulse</h3>
-        <div class="viz viz--rows"><i style="--w:60%"></i><i style="--w:82%"></i><i class="hi" style="--w:48%"></i><i style="--w:70%"></i></div>
-        <p class="card-s__rep">A morning brief of what changed</p>
-        <div class="card-s__more"><p>Every morning Biba compares yesterday with a normal week for your business and writes up what moved. Each line says why it changed and what to check next.</p><ul><li>Sales, costs, staff hours and cash in one view</li><li>Ranked by dollar impact</li><li>In your inbox or the app before you open</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">On demand</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Ask Biba</h3>
-        <div class="viz viz--ask"><span class="q">Who are my most profitable customers?</span><span class="a"><b>Top 10</b> make 61% of profit</span></div>
-        <p class="card-s__rep">Plain-English answers, with the working</p>
-        <div class="card-s__more"><p>Type a question the way you would ask an analyst. Biba answers from your own numbers and shows the working, so you can see exactly which records it used.</p><ul><li>Plain-English questions, no formulas</li><li>Every answer links to its source data</li><li>Says so when the data can't answer it</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">Weekly</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Reports</h3>
-        <div class="viz viz--docs"><i></i><i></i><i class="hi"></i></div>
-        <p class="card-s__rep">Board packs, written and sent for you</p>
-        <div class="card-s__more"><p>Weekly and monthly packs, written for you and ready to send to partners, lenders or your board.</p><ul><li>PDF, Excel and slides</li><li>Your logo and your metrics</li><li>Scheduled or on demand</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">Weekly</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Forecasts</h3>
-        <div class="viz viz--fc"><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:48%"></i><i style="--h:60%"></i><i class="hi" style="--h:72%"></i><i class="r" style="--h:78%"></i><i class="r" style="--h:84%"></i></div>
-        <p class="card-s__rep">Sales, cash and demand, with ranges</p>
-        <div class="card-s__more"><p>Biba projects sales, cash and demand for the weeks ahead, with a likely range instead of one hopeful number.</p><ul><li>Updated every week as new data lands</li><li>Flags when actuals drift from the forecast</li><li>Cash runway at a glance</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">Live</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Watchtower</h3>
-        <div class="viz viz--alert"><span class="dot"></span><span class="txt">Refunds 3.4× above normal</span></div>
-        <p class="card-s__rep">Alerts before problems get expensive</p>
-        <div class="card-s__more"><p>Biba watches your numbers around the clock and tells you when something looks wrong, like a spike in refunds, a supplier price jump or an unusual payment.</p><ul><li>Alerts by email or push notification</li><li>Tuned to what is normal for your business</li><li>No noise on normal days</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">When needed</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Playbooks</h3>
-        <div class="viz viz--play"><span>Remind 4 overdue clients</span><b>Approve</b></div>
-        <p class="card-s__rep">One-click actions. You approve.</p>
-        <div class="card-s__more"><p>When Biba spots something worth doing, it drafts the action for you: a reminder to overdue clients, a reorder or a roster change. Nothing happens until you approve it.</p><ul><li>One tap to approve or edit</li><li>Every action can be undone</li><li>Biba checks the result afterwards</li></ul></div>
-      </article>
-      <article tabindex="0" role="button" aria-expanded="false" class="card-s">
-        <div class="card-s__top"><span class="card-s__freq">Any time</span><i class="card-s__x" aria-hidden="true"></i></div>
-        <h3>Data Studio</h3>
-        <div class="viz viz--table"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hi"></i><i></i><i></i></div>
-        <p class="card-s__rep">Clean, joined data you can export</p>
-        <div class="card-s__more"><p>All your systems cleaned, matched and joined in one place. Export it whenever you like, or plug it into the tools you already use.</p><ul><li>Duplicates and typos fixed</li><li>Customers matched across systems</li><li>CSV, Excel or Google Sheets export</li></ul></div>
-      </article>
-      <div class="card-s card-s--end">
-        <p>One engine for every industry.</p>
-        <a href="#trades" class="btn btn--light magnetic">See industries</a>
+    <div class="app__phone" id="app-phone" role="tabpanel" aria-labelledby="at-home">
+      <div class="phone2">
+        <div class="phone2__status" aria-hidden="true"><span>9:41</span><span class="phone2__island"></span><span class="phone2__sig"><svg viewBox="0 0 16 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg><i></i></span></div>
+        <div class="scr scr--home is-on" data-screen="home" aria-hidden="false">
+  <div class="scr-top"><span class="scr-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="28" height="8" rx="4"/><rect x="12" y="16" width="13" height="8" rx="4"/><rect x="36" y="16" width="13" height="8" rx="4"/><rect x="12" y="28" width="32" height="8" rx="4"/><rect x="12" y="40" width="13" height="8" rx="4"/><rect x="39" y="40" width="13" height="8" rx="4"/><rect x="12" y="52" width="35" height="8" rx="4"/></svg>biba</span><span class="scr-avatar">M</span></div>
+  <h3 class="scr-h1">Good morning, Mia</h3>
+  <div class="scr-act">Do this first</div>
+  <h4 class="scr-h2 home-title">Cash gets tight in the week of Mon 28 Dec</h4>
+  <p class="scr-sub">You're closed three days that week. Plan for the low week now.</p>
+  <span class="scr-btn">Show me what to do</span>
+  <div class="home-done"><span class="scr-link">I've done this</span></div>
+  <div class="home-sales">
+    <div class="home-label scr-muted">Sales, last week</div>
+    <div class="scr-big">$18,412</div>
+    <div class="home-note scr-muted">Up 4% on the week before.</div>
+  </div>
+  <div class="home-stats">
+    <div class="home-stat"><div class="home-stat-k scr-muted">Orders</div><div class="home-stat-v">2,147</div><div class="home-stat-d scr-up">+3.1%</div></div>
+    <div class="home-stat"><div class="home-stat-k scr-muted">Average spend</div><div class="home-stat-v">$8.58</div><div class="home-stat-d scr-up">+0.9%</div></div>
+    <div class="home-stat"><div class="home-stat-k scr-muted">Gross margin</div><div class="home-stat-v">64.2%</div><div class="home-stat-d scr-down">&minus;0.4 pts</div></div>
+  </div>
+  <div class="scr-tabbar">
+    <span class="is-on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Forecast</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</span>
+  </div>
+</div>
+        <div class="scr scr--alerts" data-screen="alerts" aria-hidden="true">
+  <h3 class="scr-h1">Everything Biba found</h3>
+  <div class="al-group">
+    <h4 class="scr-h2">Act now <span class="al-count">2</span></h4>
+    <div class="scr-rows">
+      <div class="al-item"><span class="al-ic al-ic--now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v8"/><path d="M12 18h.01"/></svg></span><div><div class="al-t">Cash gets tight in the week of Mon 28 Dec</div><div class="al-s">Plan for the low week now</div></div></div>
+      <div class="al-item"><span class="al-ic al-ic--now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v8"/><path d="M12 18h.01"/></svg></span><div><div class="al-t">Flour costs heading up 7.4%</div><div class="al-s">Lock in a price before it lands</div></div></div>
+    </div>
+  </div>
+  <div class="al-group">
+    <h4 class="scr-h2">Soon <span class="al-count">3</span></h4>
+    <div class="scr-rows">
+      <div class="al-item"><span class="al-ic al-ic--soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><div class="al-t">Rosters could save $860 a week</div><div class="al-s">Trim Wednesday by 8 hours</div></div></div>
+      <div class="al-item"><span class="al-ic al-ic--soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><div class="al-t">Bramblecote Dairy bills up 11%</div><div class="al-s">Check prices or get a second quote</div></div></div>
+      <div class="al-item"><span class="al-ic al-ic--soon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><div class="al-t">18 regular customers haven't been back lately</div><div class="al-s">Send a we-miss-you offer</div></div></div>
+    </div>
+  </div>
+  <div class="al-group">
+    <h4 class="scr-h2">Keep an eye on <span class="al-count">1</span></h4>
+    <div class="scr-rows">
+      <div class="al-item"><span class="al-ic al-ic--eye"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><div><div class="al-t">Quillfeather Packaging bills up 9%</div><div class="al-s">Check prices or get a second quote</div></div></div>
+    </div>
+  </div>
+</div>
+        <div class="scr scr--advice" data-screen="advice" aria-hidden="true">
+  <h3 class="scr-h1 adv-title">Cash gets tight in the week of Mon 28 Dec</h3>
+  <span class="scr-act">Act now</span>
+  <h4 class="scr-h2 adv-sec">What happened</h4>
+  <p class="adv-body">Your bank balance is forecast to dip to $6,210 in the week of Mon 28 Dec, when you're closed for three days and supplier bills are due.</p>
+  <p class="adv-date scr-muted">Mon 28 Dec &ndash; Sun 3 Jan</p>
+  <h4 class="scr-h2 adv-sec">What to do</h4>
+  <div class="adv-todo">
+    <svg class="adv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+    <div>
+      <strong class="adv-todo-t">Split the flour order across two weeks</strong>
+      <p class="adv-note scr-muted">Nothing changes in your systems without your approval. Whether you act on this is up to you.</p>
+    </div>
+  </div>
+  <div class="adv-how">
+    <span>How Biba worked this out</span>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
+  <span class="scr-btn adv-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Mark as done</span>
+</div>
+        <div class="scr scr--forecast" data-screen="forecast" aria-hidden="true">
+  <h3 class="scr-h1">Forecast</h3>
+  <p class="scr-sub">What sales and cash should look like over the coming weeks.</p>
+  <h4 class="scr-h2">Sales, next 4 weeks</h4>
+  <div class="scr-rows fc-sales">
+    <div class="fc-wk">
+      <div class="fc-line"><span>Week of Mon 21 Dec</span><b>$24,960</b></div>
+      <div class="fc-track"><span class="fc-range" style="left:82.5%;width:11.8%"></span><span class="fc-dot" style="left:89.1%"></span></div>
+      <span class="fc-like scr-muted">Likely between $23.1k and $26.4k</span>
+    </div>
+    <div class="fc-wk">
+      <div class="fc-line"><span>Week of Mon 28 Dec</span><b>$9,840</b></div>
+      <div class="fc-track"><span class="fc-range" style="left:31.1%;width:8.9%"></span><span class="fc-dot" style="left:35.1%"></span></div>
+      <span class="fc-like scr-muted">Likely between $8.7k and $11.2k</span>
+    </div>
+    <div class="fc-wk">
+      <div class="fc-line"><span>Week of Mon 4 Jan</span><b>$17,120</b></div>
+      <div class="fc-track"><span class="fc-range" style="left:56.8%;width:8.9%"></span><span class="fc-dot" style="left:61.1%"></span></div>
+      <span class="fc-like scr-muted">Likely between $15.9k and $18.4k</span>
+    </div>
+    <div class="fc-wk">
+      <div class="fc-line"><span>Week of Mon 11 Jan</span><b>$18,300</b></div>
+      <div class="fc-track"><span class="fc-range" style="left:60%;width:9.6%"></span><span class="fc-dot" style="left:65.4%"></span></div>
+      <span class="fc-like scr-muted">Likely between $16.8k and $19.5k</span>
+    </div>
+  </div>
+  <h4 class="scr-h2 fc-cash-h">Your cash, next 13 weeks</h4>
+  <div class="fc-bars">
+    <span style="height:68%"></span><span class="is-low" style="height:22%"></span><span style="height:52%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:73%"></span><span style="height:77%"></span><span style="height:72%"></span><span style="height:79%"></span><span style="height:83%"></span><span style="height:81%"></span><span style="height:88%"></span><span style="height:92%"></span>
+  </div>
+  <p class="fc-cap scr-muted">Lowest: $6,210, week of Mon 28 Dec</p>
+  <div class="scr-tabbar">
+    <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</span>
+    <span class="is-on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 7-7"/></svg>Forecast</span>
+    <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/></svg>Ask</span>
+  </div>
+</div>
+        <div class="scr scr--ask" data-screen="ask" aria-hidden="true">
+  <h3 class="scr-h1">Ask Biba</h3>
+  <p class="scr-sub">Every answer comes with a number, a chart and how Biba worked it out.</p>
+  <div class="ask-bar">
+    <span class="ask-input">How did we go this week vs…</span>
+    <span class="ask-go">Ask</span>
+  </div>
+  <h4 class="scr-h2 ask-head">Try asking</h4>
+  <div class="scr-rows ask-list">
+    <span>How did we go this week vs last week?</span>
+    <span>What's my wage cost % this week?</span>
+    <span>Which products make the most profit?</span>
+    <span class="ask-more">More questions</span>
+  </div>
+  <div class="scr-tabbar">
+    <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</span>
+    <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/></svg>Forecast</span>
+    <span class="is-on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask</span>
+  </div>
+</div>
+        <div class="scr scr--connect" data-screen="connect" aria-hidden="true">
+  <h3 class="scr-h1">Connected systems</h3>
+  <p class="scr-sub">Biba reads your numbers straight from the systems you already use.</p>
+  <h4 class="scr-h2">Connected</h4>
+  <div class="cn-item cn-done">
+    <span class="cn-name">Square</span>
+    <span class="cn-desc">Updated 2 hours ago</span>
+  </div>
+  <h4 class="scr-h2">Add another</h4>
+  
+  <div class="scr-rows cn-list">
+    <div class="cn-row"><div class="cn-item"><span class="cn-name">Xero</span><span class="cn-desc">Who owes you money, bills, cash flow</span></div><span class="cn-imp">Import</span></div>
+    <div class="cn-row"><div class="cn-item"><span class="cn-name">Deputy</span><span class="cn-desc">Wage cost % by day and roster advice</span></div><span class="cn-imp">Import</span></div>
+    <div class="cn-row"><div class="cn-item"><span class="cn-name">Shopify</span><span class="cn-desc">Online orders by day and product</span></div><span class="cn-imp">Import</span></div>
+    <div class="cn-row"><div class="cn-item"><span class="cn-name">MYOB</span><span class="cn-desc">Supplier bills and BAS</span></div><span class="cn-imp">Import</span></div>
+  </div>
+  <h4 class="scr-h2 cn-else">Something else?</h4>
+  <div class="cn-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search 34 systems</span></div>
+  <span class="cn-file">Import a file instead</span>
+</div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ EVERY INDUSTRY ============ -->
-<section class="trades" id="trades" data-theme="paper">
-  <div class="wrap">
-    <h2 class="trades__big">
-      <span class="tr-row"><span class="tr-who">Retailers</span></span>
-      <span class="tr-row"><span class="tr-see">see</span> <span class="tr-what">margins.</span></span>
-    </h2>
-    <p class="lead trades__lead" data-reveal>The same engine underneath, speaking your industry's language.</p>
-  </div>
-  <div class="packs">
-    <div class="packs__row" data-dir="-1">
-      <span>Retail &amp; e-commerce</span><span>Trades</span><span>Professional services</span><span>Healthcare</span><span>Construction</span><span>Real estate</span><span>Manufacturing</span><span>Hospitality</span><span>Logistics</span><span>Finance &amp; lending</span><span>Accounting firms</span>
-    </div>
-    <div class="packs__row" data-dir="1">
-      <span>IT &amp; SaaS</span><span>Automotive</span><span>Beauty &amp; fitness</span><span>Education</span><span>Agriculture</span><span>Wholesale</span><span>Tourism</span><span>NDIS &amp; aged care</span><span>Childcare</span><span>Cleaning &amp; facilities</span><span>Not-for-profits</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ASK BIBA ============ -->
-<section class="ask" id="ask" data-theme="ink">
-  <div class="wrap ask__grid">
-    <div class="ask__copy">
-      <h2 class="h2" data-split>Ask anything and get the answer, with the why.</h2>
-      <ul class="ticks">
-        <li data-reveal>Every number shows its source</li>
-        <li data-reveal>Explains why things moved</li>
-        <li data-reveal>Never guesses when data is missing</li>
-      </ul>
-    </div>
-    <div class="chat" data-reveal>
-      <div class="chat__bar"><i></i><i></i><i></i><span>Ask Biba</span></div>
-      <div class="chat__body">
-        <div class="msg msg--q"><span class="msg__typed">Why did revenue drop last month?</span><span class="caret"></span></div>
-        <div class="msg msg--a">
-          <div class="thinking"><i></i><i></i><i></i></div>
-          <p class="ans">Revenue was <b>$18,400</b> below the month before. <b>64%</b> of the gap came from three key customers delaying orders.</p>
-          <div class="drivers">
-            <div class="drv drv--hi"><span>3 key customers</span><b style="--w:64%"></b><em>64%</em></div>
-            <div class="drv"><span>Fewer working days</span><b style="--w:21%"></b><em>21%</em></div>
-            <div class="drv"><span>Price changes</span><b style="--w:9%"></b><em>9%</em></div>
-            <div class="drv"><span>Other</span><b style="--w:6%"></b><em>6%</em></div>
-          </div>
-          <button class="working-btn">Show working <span>+</span></button>
-          <pre class="working"><code><span class="c">-- metric: revenue v3, source: Xero, Shopify</span>
-SELECT customer, SUM(net_cents)/100 AS revenue
-FROM   canonical.invoices
-WHERE  issued_month IN ('2026-09', '2026-10')
-GROUP  BY customer
-ORDER  BY revenue DESC;</code></pre>
-        </div>
-      </div>
-      <div class="chat__input"><span>Ask anything about your business…</span><button class="replay" aria-label="Replay demo">↻</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EASY SETUP ============ -->
-<section class="setup" id="drop" data-theme="paper">
-  <div class="wrap">
-    <div class="setup__head">
-      <h2 class="h2" data-split>Up and running in minutes.</h2>
-      <p class="lead" data-reveal>No setup project and no consultant. Three quick steps and Biba starts reading your numbers.</p>
-    </div>
-    <ol class="setup__steps">
-      <li class="setup__step" data-reveal>
-        <div class="setup__ui" aria-hidden="true">
-          <p class="su-k">Question 2 of 4</p>
-          <p class="su-q">What do you take payments with?</p>
-          <div class="su-opt is-on"><i></i>Square<span>Connects in one tap</span></div>
-          <div class="su-opt"><i></i>Lightspeed<span>Upload files</span></div>
-          <div class="su-opt"><i></i>Toast<span>Upload files</span></div>
-        </div>
-        <span class="setup__n">Step 1</span>
-        <h3>Tell Biba about your business</h3>
-        <p>Pick your industry, then answer three quick questions: what you take payments with, what you do your books in, and how you roster or pay staff.</p>
-      </li>
-      <li class="setup__step" data-reveal>
-        <div class="setup__ui" aria-hidden="true">
-          <div class="su-conn"><b>Square</b><span>Sales, items and locations</span></div>
-          <div class="su-btn">Connect Square</div>
-          <p class="su-or">or upload files</p>
-          <div class="su-files"><span>sales_export.csv</span><span>payroll_nov.xlsx</span></div>
-        </div>
-        <span class="setup__n">Step 2</span>
-        <h3>Connect in one tap, or upload files</h3>
-        <p>Square and Xero connect with a single sign-in. Using something else? Upload your sales, payroll or accounting exports, bank statements and invoices.</p>
-      </li>
-      <li class="setup__step" data-reveal>
-        <div class="setup__ui setup__ui--ink" aria-hidden="true">
-          <p class="su-k">Pulse, Monday 6:00 am</p>
-          <p class="su-h">$15,293 this week, up 6% on last week.</p>
-          <div class="su-bars"><i style="--h:58%"></i><i style="--h:66%"></i><i style="--h:62%"></i><i style="--h:74%"></i><i class="hi" style="--h:86%"></i></div>
-        </div>
-        <span class="setup__n">Step 3</span>
-        <h3>Get your first insights</h3>
-        <p>Your first brief arrives in about ten minutes. From then on it's waiting every morning, and every number shows its working.</p>
-      </li>
-    </ol>
-    <p class="setup__works" data-reveal>Works with Square, Xero, Shopify, MYOB, QuickBooks, Deputy and Lightspeed, plus any CSV or Excel export.</p>
-  </div>
-</section>
-
-<!-- ============ EIGHT AGENTS ============ -->
-<section class="team" id="team" data-theme="ink">
-  <div class="wrap">
-    <div class="team__head">
-      <div>
-        <h2 class="h2" data-split>Eight AI specialists working as one data team.</h2>
-      </div>
-    </div>
-    <div class="agents">
-      <div class="agents__row">
-        <article class="agent" tabindex="0"><h3>Intake Clerk</h3><p class="agent__job">Receives and sorts every file.</p><p class="agent__more">Collects exports, invoices and statements from every system, then labels and files each one.</p></article>
-        <article class="agent" tabindex="0"><h3>Data Engineer</h3><p class="agent__job">Cleans and connects your data.</p><p class="agent__more">Fixes duplicates and typos, then joins your systems into one dataset you can trust.</p></article>
-        <article class="agent" tabindex="0"><h3>Analyst</h3><p class="agent__job">Finds what changed, and why.</p><p class="agent__more">Compares every number with your normal and explains what moved and what caused it.</p></article>
-        <article class="agent" tabindex="0"><h3>Scientist</h3><p class="agent__job">Forecasts what's coming.</p><p class="agent__more">Builds forecasts for sales, cash and demand, with an honest range around each one.</p></article>
-      </div>
-      <div class="agents__row">
-        <article class="agent agent--hi" tabindex="0"><h3>Auditor</h3><p class="agent__job">Double-checks every number.</p><p class="agent__more">Rechecks every figure against its source before anything reaches you.</p></article>
-        <article class="agent" tabindex="0"><h3>Storyteller</h3><p class="agent__job">Writes it up in plain English.</p><p class="agent__more">Turns the findings into a short brief you can read in a minute.</p></article>
-        <article class="agent" tabindex="0"><h3>Sentinel</h3><p class="agent__job">Guards your data.</p><p class="agent__more">Masks personal details, encrypts everything and logs every access to your data.</p></article>
-        <article class="agent" tabindex="0"><h3>Chief of Staff</h3><p class="agent__job">Runs the team and asks before acting.</p><p class="agent__more">Coordinates the other seven, decides what matters today and checks with you before any action.</p></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TRUST ============ -->
-<section class="trust" id="trust" data-theme="ink">
-  <div class="wrap trust__grid">
-    <div class="trust__sticky">
-      <h2 class="h2" data-split>Every number earns its place.</h2>
-    </div>
-    <ol class="commit">
-      <li data-reveal><div><h3>Every number traces to its source.</h3></div></li>
-      <li data-reveal><div><h3>Biba recommends and you decide.</h3></div></li>
-      <li data-reveal><div><h3>Your data stays in Australia.</h3></div></li>
-      <li data-reveal><div><h3>Never used to train shared AI.</h3></div></li>
-    </ol>
   </div>
 </section>
 
@@ -395,27 +253,24 @@ ORDER  BY revenue DESC;</code></pre>
 <section class="pricing" id="pricing" data-theme="paper">
   <div class="wrap">
     <div class="pricing__head">
-      <h2 class="h2" data-split>Simple pricing, with no salaries to pay.</h2>
+      <h2 class="h2">Simple pricing.</h2>
     </div>
     <div class="plans">
       <article class="plan">
         <p class="plan__name">Pro</p>
-        <p class="plan__price"><span class="cur">$</span><span data-count="50">0</span><span class="per">/mo</span></p>
-        <p class="plan__for">For getting started</p>
+        <p class="plan__price"><span class="cur">$</span><span>50</span><span class="per">/mo</span></p>
         <ul><li>3 connections</li><li>Weekly reports</li><li>Ask Biba</li><li>Basic alerts</li></ul>
         <a href="waitlist.html?plan=pro" class="btn btn--ghost btn--block">Start free pilot</a>
       </article>
       <article class="plan plan--hi">
         <p class="plan__name">Pro Max</p>
-        <p class="plan__price"><span class="cur">$</span><span data-count="200">0</span><span class="per">/mo</span></p>
-        <p class="plan__for">Everything, for one location</p>
+        <p class="plan__price"><span class="cur">$</span><span>200</span><span class="per">/mo</span></p>
         <ul><li>Unlimited connections</li><li>Daily Pulse and forecasts</li><li>Alerts and one-click actions</li><li>Benchmarks and board packs</li></ul>
-        <a href="waitlist.html?plan=promax" class="btn btn--light btn--block magnetic">Start free pilot</a>
+        <a href="waitlist.html?plan=promax" class="btn btn--light btn--block">Start free pilot</a>
       </article>
       <article class="plan">
         <p class="plan__name">Ultra</p>
         <p class="plan__price plan__price--talk">Let's talk</p>
-        <p class="plan__for">For multiple locations</p>
         <ul><li>Everything in Pro Max</li><li>Unlimited locations</li><li>Roll-up reporting</li><li>Dedicated support</li></ul>
         <a href="mailto:hello@getbiba.com?subject=Biba%20Ultra" class="btn btn--ghost btn--block">Email us</a>
       </article>
@@ -428,15 +283,14 @@ ORDER  BY revenue DESC;</code></pre>
 <section class="faq" id="faq" data-theme="paper">
   <div class="wrap faq__grid">
     <div class="faq__head">
-      <h2 class="h2" data-split>Questions owners ask us.</h2>
-      <a href="waitlist.html" class="btn btn--primary magnetic" data-reveal>Start free 30-day pilot</a>
+      <h2 class="h2">FAQ</h2>
+      <a href="waitlist.html" class="btn btn--primary">Start free pilot</a>
     </div>
     <div class="faq__list">
-      <div class="qa" data-reveal><button class="qa__q" aria-expanded="false">Is it for my industry?<i></i></button><div class="qa__a"><div><p>Biba works for any business with accounting, sales or staffing data, from retail and trades to clinics, agencies and manufacturers.</p></div></div></div>
-      <div class="qa" data-reveal><button class="qa__q" aria-expanded="false">Do I need to set anything up?<i></i></button><div class="qa__a"><div><p>No setup needed. Connect your accounting software and your first report arrives in about 10 minutes. Or just upload your files.</p></div></div></div>
-      <div class="qa" data-reveal><button class="qa__q" aria-expanded="false">Is my data safe?<i></i></button><div class="qa__a"><div><p>Your data stays in Australia, personal details are masked from the AI, and it's never used to train shared models.</p></div></div></div>
-      <div class="qa" data-reveal><button class="qa__q" aria-expanded="false">Will it change anything in my systems?<i></i></button><div class="qa__a"><div><p>Only with your approval. Biba reads your data and recommends. Every action needs your OK and can be undone.</p></div></div></div>
-      <div class="qa" data-reveal><button class="qa__q" aria-expanded="false">When can I start?<i></i></button><div class="qa__a"><div><p>You can start today. Every plan starts with a free 30-day pilot: we connect your accounting software and send your first insights within 2 business days. No card needed. Then stay on Pro or Pro Max, or walk away.</p></div></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false">Is it for my industry?<i></i></button><div class="qa__a"><div><p>Yes, if you have sales, accounting or staff data.</p></div></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false">Do I need to set anything up?<i></i></button><div class="qa__a"><div><p>No. Connect your software or upload files. Your first brief arrives within 2 business days.</p></div></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false">Is my data safe?<i></i></button><div class="qa__a"><div><p>Personal details are masked from the AI, and your data is never used to train shared models.</p></div></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false">Will it change anything in my systems?<i></i></button><div class="qa__a"><div><p>Only with your approval.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -444,28 +298,22 @@ ORDER  BY revenue DESC;</code></pre>
 <!-- ============ FINAL CTA ============ -->
 <section class="join" id="join" data-theme="ink">
   <div class="wrap join__inner">
-    <h2 class="join__title" data-split>Know what's happening in a minute a day.</h2>
-    <form class="join__form" data-reveal novalidate action="waitlist.html">
+    <h2 class="join__title">Know what's happening in a minute a day.</h2>
+    <form class="join__form" novalidate action="waitlist.html">
       <label class="sr" for="email">Email</label>
       <input id="email" name="email" type="email" placeholder="you@yourbusiness.com.au" autocomplete="email" required>
-      <button type="submit" class="btn btn--light magnetic">Start free pilot</button>
+      <button type="submit" class="btn btn--light">Start free pilot</button>
       <p class="join__ok" role="status"></p>
     </form>
+    <p class="join__fine">By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </section>
 </main>
 
 <footer class="foot" data-theme="ink">
   <div class="wrap">
-    <div class="foot__top">
-      <p class="foot__tag">Your data team,<br>in a box.</p>
-      <div class="foot__cols">
-        <div><p>Product</p><a href="#button">How it works</a><a href="#ask">Ask Biba</a><a href="#drop">Easy setup</a><a href="#pricing">Pricing</a></div>
-        <div><p>Company</p><a href="#trust">Trust</a><a href="#faq">FAQ</a><a href="waitlist.html">Start free pilot</a></div>
-        <div><p>Contact</p><a href="mailto:hello@getbiba.com">hello@getbiba.com</a></div>
-      </div>
-    </div>
-    <div class="foot__bot"><span>© 2026 Biba. Made in Sydney.</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="support.html">Help</a><a href="#top" class="foot__up">Back to top</a></div>
+    <p class="foot__note">App screens and notifications on this page are for illustration only. Wrenmoor Bakery, its owner, suppliers, customers and all numbers shown are fictional. Any resemblance to a real business or person is coincidental. Product names such as Square, Xero and Deputy belong to their owners.</p>
+    <div class="foot__bot"><span>© 2026 Biba (GetBiba), Sydney, Australia</span><a href="mailto:hello@getbiba.com">hello@getbiba.com</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" class="foot__cookies" onclick="window.bibaCookieSettings&&bibaCookieSettings()">Cookie settings</button></div>
   </div>
 </footer>
 

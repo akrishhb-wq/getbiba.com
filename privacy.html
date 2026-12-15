@@ -2,10 +2,17 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | Biba</title>
 <meta name="description" content="How Biba collects, uses and protects your personal information.">
 <meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Privacy policy | Biba">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getbiba.com/privacy.html">
+<meta property="og:site_name" content="Biba">
+<meta property="og:image" content="https://getbiba.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://getbiba.com/privacy.html">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
@@ -24,8 +31,9 @@
     <span class="nav__word">biba</span>
   </a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="waitlist.html">Free pilot</a>
+    <a href="index.html#surfaces">Product</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="index.html#faq">FAQ</a>
   </nav>
 </header>
 
@@ -43,7 +51,7 @@
     <li>the software you use, and anything you tell us about the numbers you'd like to see</li>
     <li>which plan you clicked and how you found us (for example, which ad or website sent you)</li>
   </ul>
-  <p>When you visit the site, analytics and advertising tools may also collect technical information such as your device, browser, pages viewed and approximate location. They do this with cookies and similar technology.</p>
+  <p>When you visit the site, analytics and advertising tools may also collect technical information such as your device, browser, pages viewed and approximate location. They do this with cookies and similar technology, and only if you accept cookies (see <a href="#cookies">Cookies and ads</a>).</p>
   <p>If you later share business documents or connect your software for your pilot, we will agree separately with you, in writing, on what data we receive and how it is handled before you send anything.</p>
 
   <h2>Why we collect it</h2>
@@ -60,6 +68,8 @@
     <li><b>Google</b> (Google Workspace, Google Sheets and Google Analytics): to store waitlist sign-ups and measure site visits</li>
     <li><b>Meta</b> (Facebook and Instagram): to measure and improve our ads</li>
     <li><b>GitHub</b>: to host this website</li>
+    <li><b>Google Fonts</b>: to load the fonts on this website</li>
+    <li><b>AI providers</b>: to analyse business data for Biba customers. Personal details are masked first, and your data is never used to train shared models</li>
   </ul>
   <p>We only share what each provider needs to do its job. We may also disclose information if the law requires it.</p>
 
@@ -82,9 +92,11 @@
   </ul>
   <p>You can delete your account in the app at any time: Settings → Account → Delete account. That deletes your account, your business data, any connections and any subscription straight away. You can also email us to ask for it.</p>
 
-  <h2>Cookies and ads</h2>
+  <h2 id="cookies">Cookies and ads</h2>
   <p>We use Google Analytics and the Meta Pixel to see how people find and use the site and whether our ads lead to sign-ups. When you submit a form, the Meta Pixel may send your email, name and phone number to Meta in hashed (scrambled) form so Meta can match the sign-up to an ad; Meta doesn't receive them in readable form. You can block or delete cookies in your browser settings. You can also opt out of personalised ads through <a href="https://adssettings.google.com" rel="noopener">Google Ad Settings</a> and your <a href="https://www.facebook.com/adpreferences" rel="noopener">Meta ad preferences</a>.</p>
 
+  <p><strong>Cookie policy.</strong> Google Analytics and the Meta Pixel only load after you click &ldquo;Accept cookies&rdquo; on our cookie notice. If you decline, neither loads. They set these cookies: <code>_ga</code> and <code>_ga_*</code> (Google Analytics, up to 2 years) and <code>_fbp</code> (Meta, up to 3 months). We also keep a note in your browser&rsquo;s session storage of the ad or link that brought you here, which is deleted when you close the tab, and a note in local storage of your cookie choice. You can change your choice at any time with &ldquo;Cookie settings&rdquo; at the bottom of the home page.</p>
+  <p><strong>Fonts.</strong> Our pages load the Inter fonts from Google Fonts, so your browser connects to Google&rsquo;s servers and shares your IP address with Google when a page loads.</p>
   <h2>Keeping it safe</h2>
   <p>Access to waitlist information is limited to the Biba team. We keep it only as long as we need it for the purposes above, then delete it.</p>
 
@@ -92,6 +104,7 @@
   <ul>
     <li>You can unsubscribe from our emails at any time using the link in any email, or by contacting us.</li>
     <li>You can ask to see, correct or delete the personal information we hold about you.</li>
+    <li>If you gave us your mobile number, reply STOP to any text and we won't text you again.</li>
   </ul>
 
   <h2>Contact and complaints</h2>
@@ -102,8 +115,9 @@
 </main>
 
 <footer class="legal__foot wrap">
-  <span>© 2026 Biba. Made in Sydney.</span>
-  <a href="index.html">Back to home</a>
+  <span>© 2026 Biba (GetBiba), Sydney, Australia</span>
+  <a href="mailto:hello@getbiba.com">hello@getbiba.com</a>
+  <button type="button" class="foot__cookies" onclick="window.bibaCookieSettings&&bibaCookieSettings()">Cookie settings</button>
 </footer>
 </body>
 </html>
