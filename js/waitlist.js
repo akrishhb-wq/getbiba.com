@@ -27,17 +27,13 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
 
   /* ---------- prefill from the homepage ---------- */
   var qs = new URLSearchParams(location.search);
-  if (qs.get('email')) $('#f-email').value = qs.get('email');
-  form.plan.value = qs.get('plan') || '';
+  try { var pre = sessionStorage.getItem('biba_email'); if (pre) { $('#f-email').value = pre; sessionStorage.removeItem('biba_email'); } } catch (_) {}
+  if (qs.get('email')) { $('#f-email').value = qs.get('email').slice(0, 254); try { history.replaceState(null, '', location.pathname + (qs.get('plan') ? '?plan=' + encodeURIComponent(qs.get('plan')) : '')); } catch (_) {} }
+  var plan = qs.get('plan') || '';
+  form.plan.value = /^(pro|promax|ultra)$/i.test(plan) ? plan.toLowerCase() : '';
   form.source.value = window.bibaAttribution ? window.bibaAttribution() : (d.referrer ? new URL(d.referrer, location.href).pathname : 'direct');
 
   /* ---------- helpers ---------- */
-  function fmt(v) { return Math.round(v).toLocaleString('en-AU'); }
-  function splitWords(el) {
-    var words = el.textContent.trim().split(/\s+/);
-    el.innerHTML = words.map(function (w) { return '<span class="w"><span class="wi">' + w + '</span></span>'; }).join(' ');
-    return $$('.wi', el);
-  }
   function bad(el) {
     el.classList.remove('is-bad'); void el.offsetWidth; el.classList.add('is-bad');
   }
@@ -95,10 +91,12 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
   /* ---------- submit ---------- */
   function collect() {
     var fd = new FormData(form), data = {};
-    fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
+    fd.forEach(function (v, k) { v = String(v).trim(); data[k] = data[k] ? data[k] + ', ' + v : v; });
     data.submitted_at = new Date().toISOString();
     return data;
   }
+  function timeout() { try { return AbortSignal.timeout(15000); } catch (_) { return undefined; } }
+  var sending = false;
   function send(data) {
     if (data.company_website) return Promise.resolve(); // bot
     delete data.company_website;
@@ -117,8 +115,8 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     // Apps Script answers through a redirect without CORS headers, so send it "no-cors":
     // the row is still written; we just can't read the reply.
     return fetch(WAITLIST_ENDPOINT, isGoogle
-      ? { method: 'POST', mode: 'no-cors', body: body }
-      : { method: 'POST', body: body, headers: { Accept: 'application/json' } })
+      ? { method: 'POST', mode: 'no-cors', body: body, signal: timeout() }
+      : { method: 'POST', body: body, headers: { Accept: 'application/json' }, signal: timeout() })
       .then(function (res) { if (!res.ok && res.type !== 'opaque') throw new Error('HTTP ' + res.status); });
   }
 
@@ -126,9 +124,12 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     e.preventDefault();
     if (!validate(cur)) return;
     if (cur < steps.length - 1) { go(cur + 1, 1); return; }
+    if (sending) return;
+    sending = true;
     var data = collect();
-    next.classList.add('is-busy'); next.innerHTML = 'Joining…';
+    next.classList.add('is-busy'); next.disabled = true; next.innerHTML = 'Joining…';
     send(data).then(function () { if (window.bibaTrack) window.bibaTrack('lead', { plan: data.plan }); done(data); }).catch(function () {
+      sending = false; next.disabled = false;
       next.classList.remove('is-busy'); setProgress(cur);
       err.textContent = 'Something went wrong sending that. Please try again in a moment.';
     });
@@ -142,10 +143,10 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     $('b', t).textContent = data.email;
     prog.forEach(function (p) { p.classList.add('is-done'); p.classList.remove('is-on'); });
     var box = $('.wl__done');
-    if (!anim) { form.style.display = 'none'; box.classList.add('is-on'); return; }
+    if (!anim) { form.style.display = 'none'; box.classList.add('is-on'); box.focus(); return; }
     G.to(form, {
       opacity: 0, y: -20, duration: .4, ease: 'power2.in', onComplete: function () {
-        form.style.display = 'none'; box.classList.add('is-on');
+        form.style.display = 'none'; box.classList.add('is-on'); box.focus({ preventScroll: true });
         var tl = G.timeline({ defaults: { ease: 'expo.out' } });
         tl.from($$('svg rect', box), { scaleX: 0, duration: 1, stagger: .08 })
           .from($$('h2, p, .wl__done-actions', box), { y: 30, opacity: 0, duration: 1, stagger: .1 }, .3);
@@ -160,30 +161,7 @@ var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCme3BP8XwITC1
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; });
   });
 
-  /* ---------- intro + ambient motion ---------- */
+  /* ---------- intro ---------- */
   setProgress(0);
-  if (!anim) {
-    $$('[data-count]').forEach(function (el) { el.textContent = fmt(+el.dataset.count); });
-    return;
-  }
-  var words = splitWords($('[data-split]'));
-  var tl = G.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from(words, { yPercent: 110, rotate: 3, duration: 1.2, stagger: .05 }, .1)
-    .from('[data-in]', { y: 30, opacity: 0, duration: 1.1, stagger: .08 }, .35)
-    .from('.wl__bar i', { scaleX: 0, duration: 1.6, stagger: .15 }, .7)
-    .from('.wl__card', { y: 50, opacity: 0, duration: 1.2 }, .25)
-    .from('.wl__step.is-on .field, .wl__step.is-on .wl__h, .wl__step.is-on .wl__sub', { y: 24, opacity: 0, duration: 1, stagger: .06 }, .45);
-  $$('[data-count]').forEach(function (el, i) {
-    var o = { v: 0 };
-    tl.to(o, { v: +el.dataset.count, duration: 2, ease: 'power3.out', onUpdate: function () { el.textContent = fmt(o.v); } }, .8 + i * .15);
-  });
-
-  /* ---------- magnetic buttons (native cursor) ---------- */
-  if (fine) {
-    $$('.magnetic').forEach(function (b) {
-      var mx = G.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1, .4)' }), my = G.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1, .4)' });
-      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .3); my((e.clientY - r.top - r.height / 2) * .4); });
-      b.addEventListener('mouseleave', function () { mx(0); my(0); });
-    });
-  }
+  if (anim) G.from('.wl__card', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: .1 });
 })();

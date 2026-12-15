@@ -15,81 +15,46 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
+  // open at the top, unless the link points at a section (e.g. index.html#pricing)
+  var hashTarget = null;
+  try { hashTarget = location.hash ? d.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (_) {}
+  if (!hashTarget) window.scrollTo(0, 0);
+  else window.addEventListener('load', function () {
+    setTimeout(function () { window.scrollTo(0, hashTarget.getBoundingClientRect().top + window.pageYOffset - 70); }, 60);
+  });
 
   /* ---------------------------------------------------------
      Content that does not depend on animation libraries
      --------------------------------------------------------- */
-  var PACKS = {
-    fnb: {
-      qs: ['How did we go today versus last week and last year?', "What's my labour cost % by hour, and when am I overstaffed?", 'Which menu items make the most profit, not just the most sales?', 'How much are Uber Eats and DoorDash really costing me?', 'How many covers should I prep for Saturday, given the weather?'],
-      sys: ['Square', 'Lightspeed', 'Deputy', 'Uber Eats', 'DoorDash', 'OpenTable', 'Tyro', 'Xero'],
-      leak: 'Margin leaks in three places: food cost, labour and delivery commissions. Biba watches all three by the hour.'
-    },
-    trades: {
-      qs: ['Which jobs made money last month, and which lost it?', "What's my real hourly rate after travel and non-billable time?", 'Which tech is most productive, and who has the most call-backs?', 'How many quotes did we win, and why did we lose the rest?', 'Who owes me money, and who always pays late?'],
-      sys: ['simPRO', 'ServiceM8', 'Tradify', 'AroFlo', 'Fergus', 'hipages', 'Xero', 'MYOB'],
-      leak: 'Jobs that quietly lose money, travel you never bill and debtors who always pay late.'
-    },
-    retail: {
-      qs: ['What should I reorder this week, and how much?', 'Which products are dead stock, and how much cash is stuck in them?', 'Which marketing channel actually makes money after COGS and shipping?', 'Should I discount this line now or hold?', 'Will I have enough stock for Black Friday and Christmas?'],
-      sys: ['Shopify', 'Lightspeed Retail', 'Square', 'Cin7', 'Klaviyo', 'Google Ads', 'Meta Ads', 'Afterpay'],
-      leak: 'Cash stuck in stock that won’t sell, sales lost to stock that ran out, and ads that only look profitable.'
-    },
-    auto: {
-      qs: ["Are my mechanics productive, or am I paying for hours I don't sell?", "What's my effective labour rate versus my posted rate?", 'What margin am I making on parts, and which supplier is cheapest?', 'How many customers came back for their next service on time?', 'Which job types are most profitable: logbook, brakes or aircon?'],
-      sys: ['MechanicDesk', 'Workshop Software', 'AutoLeap', 'Repco', 'Burson', 'Capricorn', 'Xero', 'MYOB'],
-      leak: 'Paid hours that never get sold, thin parts margin and customers who drift away between services.'
-    }
-  };
-
-  function renderPack(key) {
-    var p = PACKS[key]; if (!p) return;
-    $('.tp__qs').innerHTML = p.qs.map(function (q, i) { return '<li><span>0' + (i + 1) + '</span>' + q + '</li>'; }).join('');
-    $('.tp__sys').innerHTML = p.sys.map(function (s) { return '<span>' + s + '</span>'; }).join('');
-    $('.tp__leak').textContent = p.leak;
-  }
-
-  function setupTabs(animate) {
-    if (!$('.tabs')) return;
-    var tabs = $$('.tab');
-    renderPack('fnb');
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        if (t.classList.contains('is-active')) return;
-        tabs.forEach(function (x) { x.classList.toggle('is-active', x === t); x.setAttribute('aria-selected', x === t); });
-        if (animate && hasGSAP) {
-          var items = $$('.tp__qs li, .tp__sys span, .tp__leak');
-          gsap.to(items, {
-            y: -12, opacity: 0, duration: .25, stagger: .015, ease: 'power2.in', overwrite: true, onComplete: function () {
-              renderPack(t.dataset.tab);
-              gsap.fromTo($$('.tp__qs li'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06, ease: 'expo.out' });
-              gsap.fromTo($$('.tp__sys span'), { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, stagger: .03, ease: 'back.out(2)' });
-              gsap.fromTo('.tp__leak', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', delay: .15, overwrite: true });
-            }
-          });
-        } else {
-          renderPack(t.dataset.tab);
-        }
-      });
-    });
-  }
-
   function setupMenu() {
     var burger = $('.nav__burger');
-    burger.addEventListener('click', function () { body.classList.toggle('menu-open'); });
-    $$('.menu a').forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('menu-open'); }); });
+    var menu = $('.menu');
+    function set(open) {
+      body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', open);
+      menu.setAttribute('aria-hidden', !open);
+      menu.toggleAttribute('inert', !open);
+    }
+    burger.addEventListener('click', function () { set(!body.classList.contains('menu-open')); });
+    $$('.menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.classList.contains('menu-open')) { set(false); burger.focus(); } });
   }
 
   function setupForm() {
-    var f = $('.join__form'), ok = $('.join__ok'), input = $('#email');
+    $$('.join__form').forEach(function (f) {
+    var ok = $('.join__ok', f), input = $('input[type=email]', f);
+    input.addEventListener('input', function () { ok.textContent = ''; });
     // Hand the email over to the full waitlist page, pre-filled
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = input.value.trim();
       if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { ok.textContent = 'That email doesn’t look right.'; input.focus(); return; }
-      window.location.href = 'waitlist.html' + (v ? '?email=' + encodeURIComponent(v) : '');
+      try { if (v) sessionStorage.setItem('biba_email', v); } catch (_) {}
+      window.location.href = 'waitlist.html';
     });
+    });
+    var ap = $('.hcard__btn');
+    if (ap) ap.addEventListener('click', function () { ap.textContent = 'Approved'; ap.classList.add('is-done'); ap.disabled = true; });
   }
 
   function setupFaq() {
@@ -103,25 +68,78 @@
     });
   }
 
-  function setupWorking() {
-    var b = $('.working-btn'), w = $('.working');
-    b.addEventListener('click', function () {
-      var open = !w.classList.contains('is-open');
-      w.classList.toggle('is-open', open); b.classList.toggle('is-open', open);
-      b.firstChild.nodeValue = open ? 'Hide working ' : 'Show working ';
+  setupMenu(); setupForm(); setupFaq();
+
+  // what you get: pick a feature, the phone pushes to that screen (forward = from the right, back = from the left)
+  (function appPhone() {
+    var tabs = $$('.app__list [role=tab]'), panel = $('#app-phone');
+    if (!tabs.length || !panel) return;
+    var screens = tabs.map(function (t) { return $('.scr--' + t.dataset.go, panel); });
+    var cur = 0;
+    function go(n, focus) {
+      if (n === cur) return;
+      screens.forEach(function (s, i) {
+        // put screens on the correct side without animating, so the incoming one slides from the right place
+        if (i !== cur && i !== n) { s.style.transition = 'none'; s.classList.toggle('is-past', i < n); s.classList.remove('is-on'); }
+      });
+      var inc = screens[n];
+      inc.style.transition = 'none';
+      inc.classList.toggle('is-past', n < cur);
+      inc.offsetWidth; // apply the starting side before animating
+      inc.style.transition = '';
+      screens.forEach(function (s, i) { if (i !== cur && i !== n) { s.offsetWidth; s.style.transition = ''; } });
+      screens[cur].classList.remove('is-on'); screens[cur].classList.toggle('is-past', n > cur); screens[cur].setAttribute('aria-hidden', 'true');
+      inc.classList.remove('is-past'); inc.classList.add('is-on'); inc.setAttribute('aria-hidden', 'false');
+      tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1;
+      tabs[n].setAttribute('aria-selected', 'true'); tabs[n].tabIndex = 0;
+      panel.setAttribute('aria-labelledby', tabs[n].id);
+      if (focus) tabs[n].focus();
+      cur = n;
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { go(i); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % n;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+        if (j > -1) { e.preventDefault(); go(j, true); }
+      });
     });
-  }
+  })();
 
-  function setupBench() {
-    var g = $('.bench__grid'), frag = d.createDocumentFragment();
-    if (!g) return [];
-    for (var i = 0; i < 100; i++) frag.appendChild(d.createElement('i'));
-    g.appendChild(frag);
-    return $$('i', g);
-  }
+  // works-with ticker: a second, hidden copy of the list makes the loop seamless
+  (function ticker() {
+    var t = $('.ticker__track'); if (!t) return;
+    var copy = t.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.classList.add('ticker__track--copy');
+    t.parentNode.appendChild(copy);
+  })();
 
-  setupMenu(); setupForm(); setupWorking(); setupFaq();
-  var benchCells = setupBench();
+  // product tabs and the question chooser: click or arrow keys switch the panel
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box);
+    function pick(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        var p = d.getElementById(x.getAttribute('aria-controls')); p.hidden = !on;
+        if (on && hasGSAP && !reduce) gsap.fromTo(p, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: 'power2.out' });
+      });
+      if (focus) t.focus();
+      if (hasGSAP) ScrollTrigger.refresh();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % n;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+        if (j > -1) { e.preventDefault(); pick(tabs[j], true); }
+      });
+    });
+  });
+
 
   /* ---------------------------------------------------------
      Fallback: no GSAP, or reduced motion
@@ -131,14 +149,7 @@
     body.classList.add('is-static');
     body.classList.remove('is-loading');
     var pre = $('.preloader'); if (pre) pre.remove();
-    setupTabs(false);
-    benchCells.forEach(function (c) { c.classList.add('on'); });
-    $$('.cbar__track i').forEach(function (i) { i.style.width = Math.max(+i.dataset.w, 1.2) + '%'; });
     $$('[data-count]').forEach(function (el) { el.textContent = (+el.dataset.count).toLocaleString('en-AU'); });
-    $$('.drv b').forEach(function (b) { b.style.transform = 'none'; });
-    $$('.working-btn, .dz-mark, .dz-report').forEach(function (e) { e.style.opacity = 1; });
-    $$('.road__bar i').forEach(function (e) { e.style.transform = 'none'; });
-    $$('.road__dots i').forEach(function (e) { e.classList.add('on'); });
     // theme switching still helps legibility
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
@@ -270,337 +281,14 @@
       .to('[data-hero-in]', { y: 0, opacity: 1, duration: 1.1, stagger: .1 }, .45);
   }
 
-  function heroScroll() {
-    var tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    tl.to('.hero__copy', { y: -120, ease: 'none', duration: 1 }, 0);
-  }
-
-  /* ---------------------------------------------------------
-     MARQUEES (velocity-reactive)
-     --------------------------------------------------------- */
-  var velocity = 0;
-  // Two rows of the same logos, moving in opposite directions. Scrolling speeds them up.
-  function marquee() {
-    var loops = $$('.marquee').map(function (m) {
-      var track = $('.marquee__track', m), dir = +m.dataset.dir || -1;
-      track.innerHTML += track.innerHTML;
-      return dir < 0
-        ? gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 50, ease: 'none', repeat: -1 })
-        : gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 50, ease: 'none', repeat: -1 });
-    });
-    gsap.ticker.add(function () {
-      var target = 1 + Math.min(Math.abs(velocity) / 400, 4);
-      loops.forEach(function (l) { l.timeScale(l.timeScale() + (target - l.timeScale()) * .08); });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     PINNED SCENES (create in page order, before other triggers)
-     --------------------------------------------------------- */
-  var mm = gsap.matchMedia();
-
-  // 02 · the story: a hairline draws across above each line as it scrolls in
-  $$('.story__line').forEach(function (l) {
-    gsap.fromTo(l, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: l.parentNode, start: 'top 92%', end: 'top 55%', scrub: .6 } });
-  });
-  var approveBtn = $('.story__approve');
-  if (approveBtn) approveBtn.addEventListener('click', function () {
-    approveBtn.textContent = 'Approved';
-    approveBtn.disabled = true;
-    $('.story__done').textContent = 'Done. Biba checks how it went next Monday.';
-  });
-
-  // 03 · the one button
-  function phoneFit() {
-    var p = $('.phone'); if (!p) return;
-    var s = isDesktop() ? Math.min(1, (innerHeight - 140) / 718) : 1;
-    p.style.zoom = s < 1 ? s.toFixed(3) : '';
-  }
-  phoneFit(); window.addEventListener('resize', phoneFit);
-
-  function buildPhoneTL() {
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    gsap.set('[data-b]', { opacity: 0, y: 24 });
-    gsap.set('.ph-insights .ph-ins', { opacity: 0, x: 30 });
-    gsap.set('.ph-bars i', { scaleY: 0 });
-    gsap.set('.ph-loading', { opacity: 0 });
-    gsap.set('.ph-loading i', { scaleX: 0, transformOrigin: '0% 50%' });
-    gsap.set('.ph-button-wrap', { opacity: 1, y: 0 });
-    tl.to('.ph-button', { scale: .93, duration: .25, ease: 'power2.in' })
-      .to('.ph-button', { scale: 1, duration: .35, ease: 'back.out(3)' })
-      .fromTo('.ph-ripple', { scale: 1, opacity: .12 }, { scale: 7, opacity: 0, duration: .9, ease: 'expo.out' }, '<')
-      .to('.ph-button', { opacity: 0, y: -10, duration: .4 }, '+=.1')
-      .to('.ph-loading', { opacity: 1, duration: .2 }, '<')
-      .to('.ph-loading i', { scaleX: 1, duration: .6, stagger: .08, ease: 'expo.out' }, '<')
-      .to('.ph-loading i', { scaleX: function () { return R(.3, 1); }, duration: .4, stagger: .05, ease: 'power2.inOut' })
-      .to('.ph-button-wrap', { opacity: 0, y: -30, duration: .4 })
-      .addLabel('s1')
-      .to('[data-b="1"]', { opacity: 1, y: 0, duration: .7 })
-      .addLabel('s2', '+=.3')
-      .to('[data-b="2"]', { opacity: 1, y: 0, duration: .3 }, 's2')
-      .to('.ph-insights .ph-ins', { opacity: 1, x: 0, duration: .6, stagger: .25 }, 's2')
-      .addLabel('s3', '+=.3')
-      .to('[data-b="3"]', { opacity: 1, y: 0, duration: .5 }, 's3')
-      .to('.ph-bars i', { scaleY: 1, duration: .7, stagger: .12, ease: 'expo.out' }, 's3+=.15')
-      .addLabel('s4', '+=.3')
-      .to('[data-b="4"]', { opacity: 1, y: 0, duration: .6 }, 's4')
-      .to({}, { duration: .6 });
-    return tl;
-  }
-
-  function stepUpdater(tl, stepsSel, counterSel) {
-    var steps = $$(stepsSel), cur = -1;
-    var labels = ['s1', 's2', 's3', 's4'].map(function (l) { return tl.labels[l] / tl.duration(); });
-    return function (p) {
-      var idx = 0;
-      labels.forEach(function (lp, i) { if (p >= lp - .02) idx = i + 1; });
-      if (idx !== cur) {
-        cur = idx;
-        steps.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-        if (counterSel && $(counterSel)) $(counterSel).textContent = '0' + (idx + 1);
-      }
-    };
-  }
-
-  mm.add('(min-width: 901px)', function () {
-    var tl = buildPhoneTL();
-    var upd = stepUpdater(tl, '.bs__step', '.bs__cur');
-    ScrollTrigger.create({
-      trigger: '.button-sec', start: 'top top', end: '+=360%', pin: true, scrub: .8, animation: tl,
-      onUpdate: function (s) { upd(s.progress); }
-    });
-    return function () { gsap.set('[data-b], .ph-ins, .ph-bars i, .ph-button-wrap, .ph-button', { clearProps: 'all' }); };
-  });
-  mm.add('(max-width: 900px)', function () {
-    var tl = buildPhoneTL(); tl.pause();
-    ScrollTrigger.create({ trigger: '.phone', start: 'top 70%', once: true, onEnter: function () { tl.play(); } });
-  });
-
-  // 04 · what you get: the cards rise into place as the grid comes into view
-  ScrollTrigger.batch('.card-s', {
-    start: 'top 88%', once: true,
-    onEnter: function (cards) {
-      gsap.fromTo(cards, { y: 40 }, { y: 0, duration: 1, stagger: .08, ease: 'expo.out', overwrite: true });
-      cards.forEach(function (card) {
-        var bits = $$('.viz i, .viz > span, .viz b', card);
-        if (bits.length) gsap.fromTo(bits, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, stagger: .05, duration: .9, delay: .25, ease: 'expo.out' });
-      });
-    }
-  });
-  gsap.set('.card-s', { y: 40 });
-
-  // product boxes: click (or Enter) to open one; it widens to a full row and the
-  // rest slide to their new places (FLIP: measure, change layout, animate the gap)
-  (function cardExpand() {
-    var cards = $$('article.card-s'), grid = $('.surf__grid');
-    if (!cards.length || !grid) return;
-    var all = $$('.card-s', grid);
-    function toggle(card) {
-      var before = all.map(function (c) { return c.getBoundingClientRect(); });
-      var opening = !card.classList.contains('is-open');
-      cards.forEach(function (c) { c.classList.remove('is-open'); c.setAttribute('aria-expanded', 'false'); });
-      if (opening) { card.classList.add('is-open'); card.setAttribute('aria-expanded', 'true'); }
-      all.forEach(function (c, i) {
-        var a = before[i], b = c.getBoundingClientRect();
-        var dx = a.left - b.left, dy = a.top - b.top;
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-        gsap.fromTo(c, { x: dx, y: dy }, { x: 0, y: 0, duration: .75, ease: 'expo.out', overwrite: true });
-      });
-      if (opening) {
-        gsap.fromTo($('.card-s__more', card), { y: 16 }, { y: 0, duration: .7, delay: .1, ease: 'expo.out' });
-        var r = card.getBoundingClientRect();
-        if (r.top < 70 || r.bottom > innerHeight) {
-          var y = r.top + scrollY - 90;
-          if (lenis) lenis.scrollTo(y, { duration: 1 }); else scrollTo({ top: y, behavior: 'smooth' });
-        }
-      }
-      ScrollTrigger.refresh();
-    }
-    cards.forEach(function (card) {
-      card.addEventListener('click', function (e) { if (!e.target.closest('a')) toggle(card); });
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(card); }
-      });
-    });
-  })();
-
   /* ---------------------------------------------------------
      NON-PINNED SCROLL ANIMATIONS (created after pins)
      --------------------------------------------------------- */
-
-  // section headings: masked word reveal
-  $$('[data-split]').forEach(function (el) {
-    if (el.classList.contains('hero__title')) return;
-    var words = splitWords(el);
-    gsap.set(words, { yPercent: 110 });
-    ScrollTrigger.create({
-      trigger: el, start: 'top 86%', once: true,
-      onEnter: function () { gsap.to(words, { yPercent: 0, duration: 1.15, stagger: .05, ease: 'expo.out' }); }
-    });
-  });
-
-  // generic reveals, batched for natural stagger
-  gsap.set('[data-reveal]', { y: 44 });
-  ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 90%', once: true,
-    // cap the stagger so a fast jump down the page never queues a long wait
-    onEnter: function (els) { gsap.to(els, { y: 0, duration: 1.1, stagger: function (i) { return Math.min(i, 5) * .09; }, ease: 'expo.out', overwrite: true }); }
-  });
 
   // count-ups (pricing, stats, moat; cost handled with its bars)
   $$('[data-count]').forEach(function (el) {
     if (el.closest('.cost')) return;
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { countUp(el); } });
-  });
-
-  // stat bars
-  $$('.stat__bar i').forEach(function (b) {
-    gsap.from(b, { scaleX: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true } });
-  });
-
-  // why rows scrub
-  $$('.why__row').forEach(function (r) {
-    gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: r.parentNode, start: 'top 85%', end: 'top 35%', scrub: .6 } });
-  });
-  $$('.why__n').forEach(function (n) {
-    gsap.from(n, { yPercent: 100, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: n, start: 'top 88%', once: true } });
-  });
-
-  // marquee + velocity tracker
-  marquee();
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { velocity = s.getVelocity(); } });
-
-  // trades: the headline cycles through industries while it is on screen
-  (function tradesSwap() {
-    var pairs = [['Retailers', 'margins.'], ['Agencies', 'hours.'], ['Builders', 'jobs.'], ['Clinics', 'bookings.'], ['Factories', 'yield.'], ['Brokers', 'loans.'], ['Gyms', 'members.'], ['Founders', 'runway.']];
-    var who = $('.tr-who'), what = $('.tr-what'), big = $('.trades__big'), i = 0, onScreen = false, busy = false;
-    if (!who || !what || !big) return;
-    gsap.set([who, what], { display: 'inline-block' });
-    function swap() {
-      if (!onScreen || busy || document.hidden) return;
-      busy = true; i = (i + 1) % pairs.length;
-      gsap.timeline({ onComplete: function () { busy = false; } })
-        .to([who, what], { yPercent: -110, duration: .45, ease: 'power3.in', stagger: .06 })
-        .add(function () { who.textContent = pairs[i][0]; what.textContent = pairs[i][1]; })
-        .fromTo([who, what], { yPercent: 110 }, { yPercent: 0, duration: .7, ease: 'expo.out', stagger: .06 });
-    }
-    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(big);
-    setInterval(swap, 2600);
-    gsap.from(big, { yPercent: 30, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: big, start: 'top 88%', once: true } });
-  })();
-
-  setupTabs(true);
-
-  // industry rows: two endless loops in opposite directions; scrolling nudges the speed
-  (function packsLoop() {
-    var rows = $$('.packs__row');
-    if (!rows.length) return;
-    var loops = rows.map(function (row) {
-      row.innerHTML += row.innerHTML;          // second copy makes the loop seamless
-      var dir = +row.dataset.dir || -1;
-      var tw = dir < 0
-        ? gsap.fromTo(row, { xPercent: 0 }, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 })
-        : gsap.fromTo(row, { xPercent: -50 }, { xPercent: 0, duration: 40, ease: 'none', repeat: -1 });
-      return tw;
-    });
-    ScrollTrigger.create({
-      trigger: '.packs', start: 'top bottom', end: 'bottom top',
-      onToggle: function (st) { loops.forEach(function (t) { st.isActive ? t.play() : t.pause(); }); },
-      onUpdate: function (st) {
-        var boost = 1 + Math.min(Math.abs(st.getVelocity()) / 600, 4);
-        loops.forEach(function (t) { gsap.to(t, { timeScale: boost, duration: .2, overwrite: true, onComplete: function () { gsap.to(t, { timeScale: 1, duration: .8 }); } }); });
-      }
-    });
-  })();
-
-  // ask biba demo
-  (function askDemo() {
-    var typed = $('.msg__typed'), question = typed.textContent, ans = $('.ans');
-    var words = splitPlain(ans, 'aw');
-    var tl = gsap.timeline({ paused: true });
-    typed.textContent = '';
-    gsap.set('.drv b', { scaleX: 0 });
-    gsap.set('.working-btn', { opacity: 0, y: 10 });
-    var o = { n: 0 };
-    tl.set(o, { n: 0 })
-      .set(words, { opacity: 0 })
-      .set('.drv b', { scaleX: 0 })
-      .set('.drv', { opacity: 0, x: -10 })
-      .to(o, { n: question.length, duration: question.length * .04, ease: 'none', onUpdate: function () { typed.textContent = question.slice(0, Math.round(o.n)); } })
-      .to('.thinking', { opacity: 1, duration: .2 }, '+=.2')
-      .to('.thinking', { opacity: 0, duration: .2 }, '+=1.1')
-      .to(words, { opacity: 1, duration: .25, stagger: .045, ease: 'none' })
-      .to('.drv', { opacity: 1, x: 0, duration: .5, stagger: .1, ease: 'expo.out' }, '-=.3')
-      .to('.drv b', { scaleX: 1, duration: 1.1, stagger: .12, ease: 'expo.out' }, '<')
-      .to('.working-btn', { opacity: 1, y: 0, duration: .6, ease: 'expo.out' }, '-=.6');
-    ScrollTrigger.create({ trigger: '.chat', start: 'top 65%', once: true, onEnter: function () { tl.play(0); } });
-    $('.replay').addEventListener('click', function () {
-      $('.working').classList.remove('is-open'); $('.working-btn').classList.remove('is-open');
-      $('.working-btn').firstChild.nodeValue = 'Show working ';
-      tl.play(0);
-    });
-  })();
-
-  // agents: 3D stagger in + tilt + spotlight
-  gsap.from('.agent', {
-    y: 90, rotationX: -25, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out',
-    stagger: { each: .07, grid: 'auto', from: 'start' },
-    scrollTrigger: { trigger: '.agents', start: 'top 82%', once: true }
-  });
-  if (finePointer) {
-    $$('[data-tilt]').forEach(function (card) {
-      var rx = gsap.quickTo(card, 'rotationX', { duration: .6, ease: 'power3' });
-      var ry = gsap.quickTo(card, 'rotationY', { duration: .6, ease: 'power3' });
-      card.addEventListener('mousemove', function (e) {
-        var b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-        rx((.5 - y) * 12); ry((x - .5) * 14);
-        card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
-      });
-      card.addEventListener('mouseleave', function () { rx(0); ry(0); });
-    });
-  }
-
-  // BibaBench grid: tests "pass" in sequence, then keep running
-  (function bench() {
-    if (!benchCells.length) return;
-    var flick = null;
-    ScrollTrigger.create({
-      trigger: '.bench', start: 'top 80%', once: true,
-      onEnter: function () {
-        benchCells.forEach(function (c, i) { gsap.delayedCall(i * .012 + Math.random() * .2, function () { c.classList.add('on'); }); });
-        gsap.delayedCall(2, function () {
-          flick = setInterval(function () {
-            var c = benchCells[(Math.random() * benchCells.length) | 0];
-            c.classList.remove('on'); setTimeout(function () { c.classList.add('on'); }, 260);
-          }, 140);
-        });
-      }
-    });
-  })();
-
-  // trust list: number ticks
-  $$('.commit li').forEach(function (li) {
-    gsap.from($('h3', li), { x: 40, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 85%', once: true } });
-  });
-
-  // cost comparison: bars scrub, values count on enter
-  (function cost() {
-    var bars = $$('.cbar__track i');
-    var tl = gsap.timeline({ scrollTrigger: { trigger: '.cost__chart', start: 'top 80%', end: 'bottom 45%', scrub: .8 } });
-    bars.forEach(function (b, i) {
-      var w = Math.max(+b.dataset.w, 1.4);
-      tl.fromTo(b, { width: '0%' }, { width: w + '%', ease: 'power2.out', duration: 1 }, i * .25);
-    });
-    ScrollTrigger.create({ trigger: '.cost__chart', start: 'top 75%', once: true, onEnter: function () { $$('.cost [data-count]').forEach(function (el, i) { gsap.delayedCall(i * .2, function () { countUp(el, 1.8); }); }); } });
-    gsap.fromTo('.cbar', { x: -40 }, { x: 0, stagger: .12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.cost__chart', start: 'top 85%', once: true } });
-  })();
-
-  // pricing: cards rise with slight rotation
-  gsap.fromTo('.plan', { y: 100, rotate: function (i) { return (i - 1) * 2; } }, { y: 0, rotate: 0, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.plans', start: 'top 85%', once: true } });
-
-  // FAQ rows slide in from the left as they enter
-  $$('.qa').forEach(function (q, i) {
-    gsap.from($('.qa__q', q), { x: -30, duration: 1, ease: 'expo.out', delay: i * .04, scrollTrigger: { trigger: q, start: 'top 90%', once: true } });
   });
 
   // page progress bar
@@ -630,23 +318,8 @@
   })();
 
   /* ---------------------------------------------------------
-     MAGNETIC BUTTONS (native cursor, kept simple)
-     --------------------------------------------------------- */
-  if (finePointer) {
-    $$('.magnetic').forEach(function (b) {
-      var mx = gsap.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1, .4)' }), my = gsap.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1, .4)' });
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        mx((e.clientX - r.left - r.width / 2) * .32); my((e.clientY - r.top - r.height / 2) * .4);
-      });
-      b.addEventListener('mouseleave', function () { mx(0); my(0); });
-    });
-  }
-
-  /* ---------------------------------------------------------
      BOOT
      --------------------------------------------------------- */
-  heroScroll();
   var started = false;
   function start() {
     if (started) return; started = true;
